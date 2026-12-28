@@ -355,8 +355,12 @@ code { font-family: Figtree, system-ui, sans-serif; font-weight: 600; }
   padding: 0 20px;
   border-radius: 14px;
   color: var(--fern-quiet);
-  font-size: 16.5px;
-  font-weight: 600;
+  /* The heading font, so the tabs match the logo and the headings. */
+  font-family: var(--fern-heading-font);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-optical-sizing: none;
   white-space: nowrap;
 }
 .fern-top-bar .fern-tab .nav-link:hover { color: var(--fern-selected-text); }
@@ -632,7 +636,7 @@ div.fw-semibold.fs-6 {
   .fern-logo { display: none; }
   .fern-initial { display: block; }
   .fern-top-bar .navbar-nav { gap: 2px; }
-  .fern-top-bar .fern-tab .nav-link { padding: 0 10px; font-size: 15px; }
+  .fern-top-bar .fern-tab .nav-link { padding: 0 10px; font-size: 16px; }
   .fern-synced { font-size: 14px; }
 
   /* Form fields in a row keep a readable width and wrap onto a new line. */

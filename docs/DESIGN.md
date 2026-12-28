@@ -222,8 +222,8 @@ read, with a link to the page where its mark is changed.
 
 - Page `#eef0f1`, cards white, text `#17241e`, green `#1d7a50` for buttons, yellow only for what
   is waiting, red only for upcoming flights. All of it is in `app/theme.py`.
-- Fraunces for headings and large totals, Figtree for everything else. Both are stored in
-  the app, so no page fetches a font.
+- Fraunces for headings, large totals and the tabs of the top bar, Figtree for everything
+  else. Both are stored in the app, so no page fetches a font.
 - Each person has a color family for all their accounts; joint money has its own. No category
   group uses a person's main color.
 - No sideways scrolling at any width. No animation when the computer asks for none.

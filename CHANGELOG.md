@@ -15,6 +15,7 @@ What is new for the people who use the app, newest first.
 ### Changed
 
 - The app is now called Granary, with a logo in the top bar and an icon of its own.
+- The tabs in the top bar now use the same font as the headings.
 
 ### Fixed
 
