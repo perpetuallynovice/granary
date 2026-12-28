@@ -1,0 +1,6111 @@
+{
+ "number": 31,
+ "starting rows": {
+  "app_settings": [
+   [
+    "monthly_default_category",
+    "uncategorized"
+   ]
+  ],
+  "app_switches": [
+   [
+    "keyboard_shortcuts",
+    1
+   ],
+   [
+    "offer_same_shop",
+    1
+   ]
+  ],
+  "everybody_since": [
+   [
+    1,
+    "p1"
+   ]
+  ],
+  "people": [
+   [
+    "p1",
+    "Me",
+    "green",
+    1
+   ]
+  ],
+  "person_set_members": [
+   [
+    "p1",
+    "p1"
+   ]
+  ],
+  "person_sets": [
+   [
+    "p1"
+   ]
+  ],
+  "refund_categories": [
+   [
+    "Refunds & Rewards"
+   ]
+  ]
+ },
+ "tables": {
+  "account_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "link_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service_account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "1",
+     "hidden": 0,
+     "name": "automatic_sync",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "linked_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "'unchecked'",
+     "hidden": 0,
+     "name": "sign_status",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "sign_checked_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "service",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "service_account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    },
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "automatic_sync_is_yes_or_no: ( automatic_sync IN ( 0 , 1 ) )",
+    "link_service_is_known: ( service IN ( 'simplefin' , 'enable_banking' , 'schwab_api' ) )",
+    "service_account_id_not_empty: ( length ( trim ( service_account_id ) ) > 0 )",
+    "sign_status_is_known: ( sign_status IN ( 'unchecked' , 'confirmed' , 'refused' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "account_splits": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "method",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "savings_percent",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "saved_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "percentage_needs_a_percent: ( method <> 'percentage' OR savings_percent IS NOT NULL )",
+    "savings_percent_is_0_to_100: ( savings_percent IS NULL OR savings_percent BETWEEN 0 AND 100 )",
+    "split_method_is_known: ( method IN ( 'holdings' , 'percentage' ) )",
+    "split_saved_at_is_not_empty: ( length ( saved_at ) > 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "accounts": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "bank",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "owner",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "export_format",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_type",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "is_long_term",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "owner person_sets set_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "account_type_is_known: ( account_type IS NULL OR account_type IN ( 'credit_card' , 'checking' , 'savings' ) )",
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "is_long_term_is_yes_or_no: ( is_long_term IN ( 0 , 1 ) )",
+    "name_is_not_empty: ( length ( name ) > 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "airports": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "code",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "latitude",
+     "not null": 1,
+     "place in key": 0,
+     "type": "REAL"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "longitude",
+     "not null": 1,
+     "place in key": 0,
+     "type": "REAL"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "code",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "airport_code_is_three_capitals: ( length ( code ) = 3 AND code = upper ( code ) AND code NOT GLOB '*[^A-Z]*' )",
+    "airport_latitude_in_range: ( latitude BETWEEN - 90 AND 90 )",
+    "airport_longitude_in_range: ( longitude BETWEEN - 180 AND 180 )",
+    "airport_name_not_empty: ( name <> '' )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "app_settings": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "key",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "value",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "key",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( key IN ( 'monthly_default_category' ) )",
+    "(no name): ( value <> '' AND value = trim ( value ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "app_switches": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "is_on",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "switch_has_a_name: ( name <> '' )",
+    "switch_is_a_flag: ( is_on IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "balance_snapshots": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "snapshot_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "as_of_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fetched_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "balance_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "available_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "signs_proven",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "holding_count",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "as_of_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "balance_snapshots_by_account_date",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX balance_snapshots_by_account_date ON balance_snapshots ( account_id , as_of_date )"
+    },
+    {
+     "columns": [
+      [
+       "run_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "as_of_date_is_iso: ( date ( as_of_date ) IS as_of_date )",
+    "balance_service_is_known: ( service IN ( 'simplefin' , 'enable_banking' , 'schwab_api' ) )",
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "holding_count_not_negative: ( holding_count IS NULL OR holding_count >= 0 )",
+    "signs_proven_is_yes_or_no: ( signs_proven IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "balance_snapshots_are_read_only",
+    "balance_snapshots_are_kept"
+   ]
+  },
+  "bank_consents": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "consent_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "bank_name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "country",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "given_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "valid_until",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "withdrawn_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "service",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "bank_name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "country",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "bank_name_not_empty: ( length ( trim ( bank_name ) ) > 0 )",
+    "consent_service_is_known: ( service = 'enable_banking' )",
+    "country_is_two_capitals: ( country GLOB '[A-Z][A-Z]' )",
+    "given_at_is_utc: ( given_at GLOB '????-??-??T??:??:??+00:00' )",
+    "valid_until_is_utc: ( valid_until GLOB '????-??-??T??:??:??+00:00' )",
+    "withdrawn_at_is_utc: ( withdrawn_at IS NULL OR withdrawn_at GLOB '????-??-??T??:??:??+00:00' )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "brokerage_marks": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "activity_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "kind",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "gift_for",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "sent_to",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "marked_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "activity_id investment_activity activity_id 0 NO ACTION NO ACTION NONE",
+    "category categories name 0 CASCADE NO ACTION NONE",
+    "gift_for person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "sent_to people person_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "category_only_with_income: ( ( category IS NOT NULL ) = ( kind = 'income' ) )",
+    "mark_kind_is_known: ( kind IN ( 'income' , 'gift' , 'sent' ) )",
+    "people_only_with_gift: ( ( gift_for IS NOT NULL ) = ( kind = 'gift' ) )",
+    "person_only_with_sent: ( ( sent_to IS NOT NULL ) = ( kind = 'sent' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "mark_fits_the_direction",
+    "mark_is_no_half_of_a_transfer",
+    "mark_only_changes_its_category"
+   ]
+  },
+  "carried_since": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "only_row",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "first_day",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "carried_since_has_one_row: ( only_row = 1 )",
+    "first_day_is_iso: ( date ( first_day ) IS first_day )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "categories": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "group_name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "meaning",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "categories_one_per_name",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX categories_one_per_name ON categories ( lower ( name ) )"
+    },
+    {
+     "columns": [
+      [
+       "name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "category_group_is_clean: ( group_name <> '' AND group_name = trim ( group_name ) )",
+    "category_meaning_is_clean: ( meaning IS NULL OR ( meaning <> '' AND meaning = trim ( meaning ) ) )",
+    "category_name_is_clean: ( name <> '' AND name = trim ( name ) AND lower ( name ) NOT IN ( 'transfer' , 'uncategorized' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "category_settings_follow_a_rename"
+   ]
+  },
+  "category_job_runs": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "job",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "outcome",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "finished_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "row_count",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "last_good_upload_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "job",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "job_counts_are_not_negative: ( row_count >= 0 AND last_good_upload_id >= 0 )",
+    "job_is_known: ( job IN ( 'shop_memory' , 'monthly_charges' ) )",
+    "job_outcome_is_known: ( outcome IN ( 'done' , 'failed' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "category_jobs_due": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "job",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "job",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "due_job_is_known: ( job IN ( 'shop_memory' , 'monthly_charges' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "category_map_settings": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "map_mode",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "map_category_not_empty: ( category <> '' )",
+    "map_mode_is_known: ( map_mode IN ( 'always' , 'net_only' , 'never' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "category_suggestions": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "suggestion_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "source",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "note",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "knows_merchant",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "deciding_clue",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "saved_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "how_decided",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "category_suggestions_one_claude_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX category_suggestions_one_claude_per_piece ON category_suggestions ( split_id ) WHERE split_id IS NOT NULL AND source = 'claude'"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "category_suggestions_one_claude_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX category_suggestions_one_claude_per_row ON category_suggestions ( transaction_id ) WHERE split_id IS NULL AND source = 'claude'"
+    },
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "category_suggestions_one_memory_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX category_suggestions_one_memory_per_piece ON category_suggestions ( split_id ) WHERE split_id IS NOT NULL AND source = 'memory'"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "category_suggestions_one_memory_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX category_suggestions_one_memory_per_row ON category_suggestions ( transaction_id ) WHERE split_id IS NULL AND source = 'memory'"
+    }
+   ],
+   "links": [
+    "category categories name 0 NO ACTION CASCADE NONE",
+    "split_id transaction_splits split_id 0 NO ACTION CASCADE NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION CASCADE NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "suggestion_claude_is_complete: ( source <> 'claude' OR ( note IS NOT NULL AND knows_merchant IS NOT NULL AND deciding_clue IS NOT NULL AND saved_at IS NOT NULL AND knows_merchant IN ( 0 , 1 ) ) )",
+    "suggestion_claude_note_is_clean: ( source <> 'claude' OR ( note <> '' AND note = trim ( note ) AND length ( note ) <= 200 ) )",
+    "suggestion_clue_is_known: ( source <> 'claude' OR deciding_clue IN ( 'name' , 'note' , 'place' , 'surrounding_rows' ) )",
+    "suggestion_how_decided_is_clean: ( how_decided IS NULL OR ( source = 'claude' AND how_decided <> '' AND how_decided = trim ( how_decided ) AND length ( how_decided ) <= 300 ) )",
+    "suggestion_memory_is_plain: ( source <> 'memory' OR ( note IS NULL AND knows_merchant IS NULL AND deciding_clue IS NULL AND saved_at IS NULL ) )",
+    "suggestion_source_is_known: ( source IN ( 'memory' , 'claude' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "consent_accounts": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "consent_account_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "consent_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service_account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "request_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "label",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "kind",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "consent_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "service_account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "consent_id bank_consents consent_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "account_kind_is_known: ( kind IN ( 'CACC' , 'CARD' , 'CASH' , 'LOAN' , 'OTHR' , 'SVGS' ) )",
+    "currency_is_three_capitals: ( currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "label_not_empty: ( length ( trim ( label ) ) > 0 )",
+    "request_id_not_empty: ( length ( trim ( request_id ) ) > 0 )",
+    "service_account_id_not_empty: ( length ( trim ( service_account_id ) ) > 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "deleted_transactions": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "deleted_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "copy_of",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "copy_of",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "deleted_transactions_by_original",
+     "partial": 1,
+     "unique": 0,
+     "words": "CREATE INDEX deleted_transactions_by_original ON deleted_transactions ( copy_of ) WHERE copy_of IS NOT NULL"
+    }
+   ],
+   "links": [
+    "copy_of transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "deleted_at_is_given: ( deleted_at <> '' )",
+    "deleted_copy_is_another_row: ( copy_of IS NULL OR copy_of <> transaction_id )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "deleted_copy_looks_like_its_original",
+    "deleted_mark_never_changes"
+   ]
+  },
+  "everybody_since": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "first_transaction_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "set_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "set_id person_sets set_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "everybody_starts_at_one_or_later: ( first_transaction_id >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "extra_categories": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "extra_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "position",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "extra_categories_by_category",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX extra_categories_by_category ON extra_categories ( category )"
+    },
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "extra_categories_once_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX extra_categories_once_per_piece ON extra_categories ( split_id , category ) WHERE split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "extra_categories_once_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX extra_categories_once_per_row ON extra_categories ( transaction_id , category ) WHERE split_id IS NULL"
+    }
+   ],
+   "links": [
+    "category categories name 0 CASCADE NO ACTION NONE",
+    "split_id transaction_splits split_id 0 NO ACTION CASCADE NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION CASCADE NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( position >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "flight_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "flight_link_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "flight_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "flight_links_one_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX flight_links_one_per_piece ON flight_links ( split_id ) WHERE split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "flight_links_one_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX flight_links_one_per_row ON flight_links ( transaction_id ) WHERE split_id IS NULL"
+    },
+    {
+     "columns": [
+      [
+       "flight_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "flight_links_by_flight",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX flight_links_by_flight ON flight_links ( flight_id )"
+    }
+   ],
+   "links": [
+    "flight_id flights flight_id 0 NO ACTION NO ACTION NONE",
+    "split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [],
+   "telling words": [],
+   "triggers": [
+    "flight_link_fits_its_row",
+    "flight_links_cannot_be_updated",
+    "deleted_row_not_flight_linked"
+   ]
+  },
+  "flights": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "flight_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "origin_code",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "destination_code",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "kind",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "depart_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "return_date",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "travelers",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "manual_cost_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "manual_cost_currency",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "depart_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "flights_by_depart_date",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX flights_by_depart_date ON flights ( depart_date )"
+    }
+   ],
+   "links": [
+    "destination_code airports code 0 NO ACTION NO ACTION NONE",
+    "origin_code airports code 0 NO ACTION NO ACTION NONE",
+    "travelers person_sets set_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "flight_cost_and_currency_together: ( ( manual_cost_cents IS NULL AND manual_cost_currency IS NULL ) OR ( manual_cost_cents IS NOT NULL AND manual_cost_currency IS NOT NULL AND length ( manual_cost_currency ) = 3 AND manual_cost_currency = upper ( manual_cost_currency ) AND manual_cost_currency NOT GLOB '*[^A-Z]*' ) )",
+    "flight_cost_is_not_negative: ( manual_cost_cents IS NULL OR manual_cost_cents >= 0 )",
+    "flight_depart_is_a_date: ( date ( depart_date ) IS depart_date )",
+    "flight_ends_differ: ( origin_code <> destination_code )",
+    "flight_kind_is_known: ( kind IN ( 'one_way' , 'round_trip' ) )",
+    "flight_return_is_a_date: ( return_date IS NULL OR date ( return_date ) IS return_date )",
+    "flight_return_matches_kind: ( ( kind = 'one_way' AND return_date IS NULL ) OR ( kind = 'round_trip' AND return_date IS NOT NULL AND return_date >= depart_date ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "fx_rates": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rate_date",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 2,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "per_euro_millionths",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "source",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fetched_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "rate_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "currency",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "rate_currency_is_three_capitals: ( currency GLOB '[A-Z][A-Z][A-Z]' AND currency <> 'EUR' )",
+    "rate_date_is_iso: ( date ( rate_date ) IS rate_date )",
+    "rate_is_positive: ( per_euro_millionths > 0 )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "fx_rates_are_read_only"
+   ]
+  },
+  "group_colors": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "group_name",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "color_number",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "group_name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "color_number_starts_at_one: ( color_number >= 1 )",
+    "colored_group_name_is_clean: ( group_name <> '' AND group_name = trim ( group_name ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "holding_marks": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "holding_kind",
+     "not null": 1,
+     "place in key": 2,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "holding_key",
+     "not null": 1,
+     "place in key": 3,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "purpose",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "after_holding_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "saved_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "holding_kind",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "holding_key",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "after_holding_id_not_negative: ( after_holding_id >= 0 )",
+    "holding_key_has_no_spaces_around: ( holding_key = trim ( holding_key ) )",
+    "holding_kind_is_known: ( holding_kind IN ( 'symbol' , 'name' , 'cash' ) )",
+    "mark_purpose_is_known: ( purpose IN ( 'current_use' , 'savings' ) )",
+    "mark_saved_at_is_not_empty: ( length ( saved_at ) > 0 )",
+    "only_cash_has_no_key: ( ( holding_kind = 'cash' ) = ( holding_key = '' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "holding_snapshots": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "holding_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "as_of_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fetched_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "position",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "symbol",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "description",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "shares_hundred_millionths",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "market_value_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "cost_basis_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "signs_proven",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "as_of_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "holding_snapshots_by_account_date",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX holding_snapshots_by_account_date ON holding_snapshots ( account_id , as_of_date )"
+    },
+    {
+     "columns": [
+      [
+       "run_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "position",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "as_of_date_is_iso: ( date ( as_of_date ) IS as_of_date )",
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "holding_service_is_known: ( service IN ( 'simplefin' , 'enable_banking' , 'schwab_api' ) )",
+    "position_starts_at_one: ( position >= 1 )",
+    "signs_proven_is_yes_or_no: ( signs_proven IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "holding_snapshots_are_read_only",
+    "holding_snapshots_are_kept"
+   ]
+  },
+  "investment_activity": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "activity_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "upload_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "activity_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "as_of_date",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "action",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "symbol",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "description",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "quantity_ten_thousandths",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "price_ten_thousandths",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fees_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "amount_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fingerprint",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "occurrence",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "activity_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "investment_activity_by_account_and_date",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX investment_activity_by_account_and_date ON investment_activity ( account_id , activity_date )"
+    },
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "fingerprint",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "occurrence",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "investment_activity_dedup_identity",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX investment_activity_dedup_identity ON investment_activity ( account_id , fingerprint , occurrence )"
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "upload_id uploads upload_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "activity_date_is_iso: ( date ( activity_date ) IS activity_date )",
+    "as_of_date_is_iso: ( as_of_date IS NULL OR date ( as_of_date ) IS as_of_date )",
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "fingerprint_is_not_empty: ( length ( fingerprint ) > 0 )",
+    "occurrence_is_positive: ( occurrence >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "investment_activity_is_read_only"
+   ]
+  },
+  "item_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "link_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "item_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "role",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "item_links_one_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX item_links_one_per_piece ON item_links ( split_id ) WHERE split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "item_links_one_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX item_links_one_per_row ON item_links ( transaction_id ) WHERE split_id IS NULL"
+    },
+    {
+     "columns": [
+      [
+       "item_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "item_links_by_item",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX item_links_by_item ON item_links ( item_id )"
+    }
+   ],
+   "links": [
+    "item_id items item_id 0 NO ACTION NO ACTION NONE",
+    "split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "item_link_role_is_known: ( role IN ( 'purchase' , 'cost' , 'fee' , 'sale' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "item_link_fits_its_row",
+    "item_link_change_fits_its_row",
+    "item_link_not_on_a_linked_refund",
+    "item_link_change_not_on_a_linked_refund",
+    "deleted_row_not_item_linked"
+   ]
+  },
+  "items": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "item_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "'held'",
+     "hidden": 0,
+     "name": "status",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "notes",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "estimated_resale_cents",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "estimated_resale_currency",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "item_currency_is_three_capitals: ( estimated_resale_currency IS NULL OR ( length ( estimated_resale_currency ) = 3 AND estimated_resale_currency GLOB '[A-Z][A-Z][A-Z]' ) )",
+    "item_estimate_has_both_parts: ( ( estimated_resale_cents IS NULL ) = ( estimated_resale_currency IS NULL ) )",
+    "item_name_is_not_empty: ( length ( name ) > 0 )",
+    "item_status_is_known: ( status IN ( 'held' , 'sold' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "monthly_charges": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "merchant_key",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "usual_amount_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "charge_count",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "transaction_id transactions transaction_id 0 NO ACTION CASCADE NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( charge_count >= 3 )",
+    "(no name): ( currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "(no name): ( merchant_key <> '' )",
+    "(no name): ( usual_amount_cents > 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "omit_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "omit_link_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "out_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "out_split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "in_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "in_split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "in_split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "omit_links_one_per_in_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX omit_links_one_per_in_piece ON omit_links ( in_split_id ) WHERE in_split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "in_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "omit_links_one_per_in_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX omit_links_one_per_in_row ON omit_links ( in_transaction_id ) WHERE in_split_id IS NULL"
+    },
+    {
+     "columns": [
+      [
+       "out_split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "omit_links_one_per_out_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX omit_links_one_per_out_piece ON omit_links ( out_split_id ) WHERE out_split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "out_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "omit_links_one_per_out_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX omit_links_one_per_out_row ON omit_links ( out_transaction_id ) WHERE out_split_id IS NULL"
+    }
+   ],
+   "links": [
+    "in_split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "in_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "out_split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "out_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "omit_link_sides_differ: ( out_transaction_id <> in_transaction_id )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "omit_link_fits_its_rows",
+    "omit_links_cannot_be_updated"
+   ]
+  },
+  "outside_estimates": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "estimate_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "person_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "first_day",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "last_day",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "amount_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_people",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "typed_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "last_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "for_people person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "person_id people person_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "estimate_account_is_named: ( trim ( account_name ) <> '' )",
+    "estimate_currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "estimate_days_are_in_order: ( first_day <= last_day )",
+    "estimate_first_day_is_iso: ( date ( first_day ) IS first_day )",
+    "estimate_is_above_zero: ( amount_cents > 0 )",
+    "estimate_last_day_is_iso: ( date ( last_day ) IS last_day )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "overrides": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "notes",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_whom",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "paid_by",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "money_in_kind",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "funded_by",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "place_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "omit_from_map",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "extras_by_hand",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_people",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "gift_for",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "for_people person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "funded_by person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "gift_for person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "paid_by person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "place_id places place_id 0 NO ACTION NO ACTION NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "override_category_not_empty: ( category IS NULL OR length ( category ) > 0 )",
+    "override_extras_is_a_flag: ( extras_by_hand IN ( 0 , 1 ) )",
+    "override_for_whom_is_known: ( for_whom IS NULL OR for_whom IN ( 'shared' , 'personal' ) )",
+    "override_money_in_kind_is_known: ( money_in_kind IS NULL OR money_in_kind IN ( 'refund' , 'income' ) )",
+    "override_omit_is_a_flag: ( omit_from_map IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "past_values": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "past_value_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "value_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "value_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "entered_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "value_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "entered_at_is_not_empty: ( length ( entered_at ) > 0 )",
+    "value_date_is_iso: ( date ( value_date ) IS value_date )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "people": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "person_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "color_family",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "position",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "people_one_per_name",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX people_one_per_name ON people ( lower ( name ) )"
+    },
+    {
+     "columns": [
+      [
+       "position",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    },
+    {
+     "columns": [
+      [
+       "person_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "person_color_not_empty: ( length ( color_family ) > 0 )",
+    "person_id_is_plain: ( length ( person_id ) > 0 AND instr ( person_id , '+' ) = 0 )",
+    "person_name_not_empty: ( length ( trim ( name ) ) > 0 )",
+    "person_position_from_one: ( position >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "person_gets_own_set",
+    "person_id_never_changes"
+   ]
+  },
+  "person_set_members": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "set_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "person_id",
+     "not null": 1,
+     "place in key": 2,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "set_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "person_id",
+       0,
+       "BINARY",
+       1
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "person_id people person_id 0 NO ACTION NO ACTION NONE",
+    "set_id person_sets set_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 1
+   },
+   "rules": [],
+   "telling words": [],
+   "triggers": [
+    "set_members_never_change_by_adding",
+    "set_members_never_change_by_editing",
+    "set_members_never_change_by_removing"
+   ]
+  },
+  "person_sets": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "set_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "set_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [],
+   "telling words": [],
+   "triggers": []
+  },
+  "places": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "place_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "latitude",
+     "not null": 1,
+     "place in key": 0,
+     "type": "REAL"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "longitude",
+     "not null": 1,
+     "place in key": 0,
+     "type": "REAL"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "parent_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "parent_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "places_by_parent",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX places_by_parent ON places ( parent_id )"
+    },
+    {
+     "columns": [
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "places_one_per_name",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX places_one_per_name ON places ( lower ( name ) )"
+    }
+   ],
+   "links": [
+    "parent_id places place_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "place_is_not_its_own_parent: ( parent_id IS NULL OR parent_id <> place_id )",
+    "place_latitude_in_range: ( latitude BETWEEN - 90 AND 90 )",
+    "place_longitude_in_range: ( longitude BETWEEN - 180 AND 180 )",
+    "place_name_is_clean: ( name <> '' AND name = trim ( name ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "place_parent_is_top_level_on_insert",
+    "place_parent_is_top_level_on_update"
+   ]
+  },
+  "possible_duplicates": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "mark_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "matched_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "found_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "status",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "status_changed_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "matched_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "possible_duplicates_one_live_partner",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX possible_duplicates_one_live_partner ON possible_duplicates ( matched_transaction_id ) WHERE status <> 'kept_both'"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "matched_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "rows_are_different: ( transaction_id <> matched_transaction_id )",
+    "status_is_known: ( status IN ( 'waiting' , 'confirmed' , 'kept_both' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "possible_duplicate_rows_match",
+    "duplicate_mark_not_on_a_refund_link",
+    "duplicate_mark_change_not_on_a_refund_link",
+    "deleted_row_not_a_new_duplicate"
+   ]
+  },
+  "rate_fetches": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "finished_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rates_stored",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "failed",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "failed_currencies",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "failed_is_yes_or_no: ( failed IN ( 0 , 1 ) )",
+    "rates_stored_not_negative: ( rates_stored >= 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "refund_categories": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "name",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "name",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( name <> '' AND name = trim ( name ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "refund_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "refund_link_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "refund_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "refund_split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "purchase_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "purchase_split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "made_by_sharing",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "created_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "purchase_split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refund_links_by_purchase_piece",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX refund_links_by_purchase_piece ON refund_links ( purchase_split_id )"
+    },
+    {
+     "columns": [
+      [
+       "purchase_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refund_links_by_purchase",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX refund_links_by_purchase ON refund_links ( purchase_transaction_id )"
+    },
+    {
+     "columns": [
+      [
+       "refund_split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refund_links_one_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX refund_links_one_per_piece ON refund_links ( refund_split_id ) WHERE refund_split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "refund_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refund_links_one_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX refund_links_one_per_row ON refund_links ( refund_transaction_id ) WHERE refund_split_id IS NULL"
+    }
+   ],
+   "links": [
+    "purchase_split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "purchase_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "refund_split_id transaction_splits split_id 0 NO ACTION NO ACTION NONE",
+    "refund_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "refund_link_sharing_is_a_flag: ( made_by_sharing IN ( 0 , 1 ) )",
+    "refund_link_sides_differ: ( refund_transaction_id <> purchase_transaction_id )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "refund_link_fits_its_rows",
+    "refund_links_cannot_be_updated",
+    "refund_link_clears_no_purchase",
+    "deleted_row_not_refund_linked"
+   ]
+  },
+  "refunds_without_purchase": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "created_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "split_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refunds_without_purchase_one_per_piece",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX refunds_without_purchase_one_per_piece ON refunds_without_purchase ( split_id ) WHERE split_id IS NOT NULL"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "refunds_without_purchase_one_per_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX refunds_without_purchase_one_per_row ON refunds_without_purchase ( transaction_id ) WHERE split_id IS NULL"
+    }
+   ],
+   "links": [
+    "split_id transaction_splits split_id 0 NO ACTION CASCADE NONE",
+    "transaction_id transactions transaction_id 0 NO ACTION CASCADE NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [],
+   "telling words": [],
+   "triggers": [
+    "refund_without_purchase_fits_its_row"
+   ]
+  },
+  "rule_extra_categories": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rule_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 1,
+     "place in key": 2,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "position",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "rule_extra_categories_by_category",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX rule_extra_categories_by_category ON rule_extra_categories ( category )"
+    },
+    {
+     "columns": [
+      [
+       "rule_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "category",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "category categories name 0 CASCADE NO ACTION NONE",
+    "rule_id rules rule_id 0 NO ACTION CASCADE NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( position >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "rules": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rule_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "pattern",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "place_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "needs_review",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "note",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "direction",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "rules_one_per_text_scope_and_direction",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX rules_one_per_text_scope_and_direction ON rules ( lower ( pattern ) , ifnull ( account_id , 0 ) , ifnull ( place_id , 0 ) , ifnull ( direction , '' ) )"
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "place_id places place_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "rule_category_is_clean: ( category <> '' AND category = trim ( category ) AND category <> 'uncategorized' )",
+    "rule_direction_is_known: ( direction IS NULL OR direction IN ( 'in' , 'out' ) )",
+    "rule_pattern_is_clean: ( pattern <> '' AND pattern = trim ( pattern ) )",
+    "rule_review_is_yes_or_no: ( needs_review IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "security_prices": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "symbol",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "price_date",
+     "not null": 1,
+     "place in key": 2,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "price_ten_thousandths",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "source",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fetched_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "symbol",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "price_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "price_currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "price_date_is_iso: ( date ( price_date ) IS price_date )",
+    "price_is_positive: ( price_ten_thousandths > 0 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "shops_not_offered": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "shop_key",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "created_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "shop_key",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "shop_key_is_clean: ( shop_key <> '' AND shop_key = trim ( shop_key ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "shortcut_keys": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "action",
+     "not null": 1,
+     "place in key": 1,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "key",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "key",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    },
+    {
+     "columns": [
+      [
+       "action",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "shortcut_has_an_action: ( action <> '' )",
+    "shortcut_key_is_usable: ( length ( key ) BETWEEN 1 AND 20 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "snapshot_problems": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 2,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "problem",
+     "not null": 1,
+     "place in key": 3,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "run_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "problem",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "snapshot_problem_is_known: ( problem IN ( 'balance_unreadable' , 'currency_differs' , 'holdings_unreadable' , 'holdings_missing' , 'save_failed' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "split_version_links": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "version_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "piece_number",
+     "not null": 1,
+     "place in key": 2,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "moment",
+     "not null": 1,
+     "place in key": 3,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "item_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "item_name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "role",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "version_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "piece_number",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "moment",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "version_id split_versions version_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "version_link_moment_is_known: ( moment IN ( 'saved' , 'ended' ) )",
+    "version_link_role_is_known: ( role IN ( 'purchase' , 'cost' , 'fee' , 'sale' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "split_version_links_are_kept",
+    "split_version_links_are_fixed"
+   ]
+  },
+  "split_version_pieces": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "version_id",
+     "not null": 1,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "piece_number",
+     "not null": 1,
+     "place in key": 2,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "amount_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "notes",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_whom",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "version_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "piece_number",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "pk",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "version_id split_versions version_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "version_piece_amount_not_zero: ( amount_cents <> 0 )",
+    "version_piece_for_whom_is_known: ( for_whom IS NULL OR for_whom IN ( 'shared' , 'personal' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "split_version_pieces_are_kept",
+    "split_version_pieces_are_fixed"
+   ]
+  },
+  "split_versions": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "version_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "version_number",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "saved_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "end_kind",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "ended_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "split_versions_one_current",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX split_versions_one_current ON split_versions ( transaction_id ) WHERE end_kind IS NULL"
+    },
+    {
+     "columns": [
+      [
+       "transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "version_number",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "split_versions_one_per_number",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX split_versions_one_per_number ON split_versions ( transaction_id , version_number )"
+    }
+   ],
+   "links": [
+    "transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "version_end_has_both_parts: ( ( end_kind IS NULL ) = ( ended_at IS NULL ) )",
+    "version_end_kind_is_known: ( end_kind IS NULL OR end_kind IN ( 'replaced' , 'undone' ) )",
+    "version_number_starts_at_one: ( version_number >= 1 )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "split_versions_end_once",
+    "split_versions_are_kept"
+   ]
+  },
+  "stays": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "stay_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "place_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "person",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "start_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "end_date",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "place_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "stays_by_place",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX stays_by_place ON stays ( place_id )"
+    },
+    {
+     "columns": [
+      [
+       "start_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "stays_by_start",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX stays_by_start ON stays ( start_date )"
+    }
+   ],
+   "links": [
+    "person person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "place_id places place_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "stay_end_is_a_date: ( end_date IS NULL OR date ( end_date ) IS end_date )",
+    "stay_ends_after_it_starts: ( end_date IS NULL OR end_date >= start_date )",
+    "stay_start_is_a_date: ( date ( start_date ) IS start_date )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "sync_lock": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "lock_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "started_by",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "locked_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( lock_id = 1 )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "sync_requests": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "request_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "'sync'",
+     "hidden": 0,
+     "name": "purpose",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "sent_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "service",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "sent_at",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "sync_requests_by_service_time",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX sync_requests_by_service_time ON sync_requests ( service , sent_at )"
+    }
+   ],
+   "links": [
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "request_purpose_is_known: ( purpose IN ( 'sync' , 'connect' , 'account_list' , 'month_check' , 'sample' ) )",
+    "request_service_is_known: ( service IN ( 'simplefin' , 'enable_banking' , 'schwab_api' ) )",
+    "run_only_for_sync_requests: ( ( purpose = 'sync' AND run_id IS NOT NULL ) OR ( purpose <> 'sync' AND run_id IS NULL ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "sync_run_accounts": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "result_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "service",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "outcome",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "reason",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "upload_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "try_again_after",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "recorded_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "needs_csv_before",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rows_offered",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "run_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "u",
+     "name": "(by itself)",
+     "partial": 0,
+     "unique": 1,
+     "words": ""
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "run_id sync_runs run_id 0 NO ACTION NO ACTION NONE",
+    "upload_id uploads upload_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "(no name): ( rows_offered IS NULL OR rows_offered >= 0 )",
+    "done_has_upload_and_no_reason: ( ( outcome = 'done' AND upload_id IS NOT NULL AND reason IS NULL ) OR ( outcome <> 'done' AND upload_id IS NULL AND reason IS NOT NULL ) )",
+    "outcome_is_known: ( outcome IN ( 'done' , 'skipped' , 'stopped' ) )",
+    "result_service_is_known: ( service IN ( 'simplefin' , 'enable_banking' , 'schwab_api' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "sync_runs": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "run_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "started_by",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "started_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "finished_at",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "status",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "run_started_by_is_known: ( started_by IN ( 'button' , 'startup' , 'daily' ) )",
+    "run_status_is_known: ( status IN ( 'running' , 'finished' , 'abandoned' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  },
+  "transaction_splits": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "split_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "parent_transaction_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "piece_number",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "amount_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "category",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "notes",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_whom",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "place_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "omit_from_map",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "extras_by_hand",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "for_people",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "parent_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "piece_number",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "split_pieces_by_parent_and_number",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX split_pieces_by_parent_and_number ON transaction_splits ( parent_transaction_id , piece_number )"
+    }
+   ],
+   "links": [
+    "for_people person_sets set_id 0 NO ACTION NO ACTION NONE",
+    "parent_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "place_id places place_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "piece_amount_not_zero: ( amount_cents <> 0 )",
+    "piece_category_not_empty: ( category IS NULL OR length ( category ) > 0 )",
+    "piece_extras_is_a_flag: ( extras_by_hand IN ( 0 , 1 ) )",
+    "piece_for_whom_is_known: ( for_whom IS NULL OR for_whom IN ( 'shared' , 'personal' ) )",
+    "piece_number_starts_at_one: ( piece_number >= 1 )",
+    "piece_omit_is_a_flag: ( omit_from_map IN ( 0 , 1 ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "split_piece_sign_matches_parent",
+    "split_piece_amount_is_fixed",
+    "split_piece_parent_not_linked",
+    "split_piece_parent_not_flight_linked",
+    "split_piece_parent_not_omit_linked",
+    "split_piece_parent_not_refund_linked",
+    "deleted_row_not_broken_up",
+    "deleted_row_keeps_its_pieces"
+   ]
+  },
+  "transactions": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "transaction_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "upload_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "txn_date",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "amount_cents",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "currency",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "description",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "source",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "fingerprint",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "occurrence",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "bank_category",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "fingerprint",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "occurrence",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transactions_dedup_identity",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transactions_dedup_identity ON transactions ( account_id , fingerprint , occurrence )"
+    },
+    {
+     "columns": [
+      [
+       "account_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       "txn_date",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transactions_by_account_and_date",
+     "partial": 0,
+     "unique": 0,
+     "words": "CREATE INDEX transactions_by_account_and_date ON transactions ( account_id , txn_date )"
+    }
+   ],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE",
+    "upload_id uploads upload_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "bank_category_is_clean: ( bank_category IS NULL OR ( bank_category <> '' AND bank_category = trim ( bank_category ) ) )",
+    "bank_rows_have_identity: ( ( source = 'bank' AND fingerprint IS NOT NULL AND occurrence IS NOT NULL ) OR ( source = 'manual' AND fingerprint IS NULL AND occurrence IS NULL ) )",
+    "currency_is_three_capitals: ( length ( currency ) = 3 AND currency GLOB '[A-Z][A-Z][A-Z]' )",
+    "manual_rows_have_no_upload: ( source <> 'manual' OR upload_id IS NULL )",
+    "occurrence_is_positive: ( occurrence IS NULL OR occurrence >= 1 )",
+    "source_is_known: ( source IN ( 'bank' , 'manual' ) )",
+    "txn_date_is_iso: ( date ( txn_date ) IS txn_date )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "transactions_are_read_only",
+    "manual_row_edits_are_limited",
+    "manual_row_not_flipped_in_omit_link",
+    "manual_row_not_flipped_in_refund_link",
+    "deleted_row_not_edited"
+   ]
+  },
+  "transfer_pairs": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "pair_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "out_transaction_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "out_activity_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "in_transaction_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "in_activity_id",
+     "not null": 0,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "status",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "made_by",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "created_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [
+    {
+     "columns": [
+      [
+       "in_activity_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transfer_pairs_one_confirmed_per_in_activity",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transfer_pairs_one_confirmed_per_in_activity ON transfer_pairs ( in_activity_id ) WHERE status = 'confirmed'"
+    },
+    {
+     "columns": [
+      [
+       "out_activity_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transfer_pairs_one_confirmed_per_out_activity",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transfer_pairs_one_confirmed_per_out_activity ON transfer_pairs ( out_activity_id ) WHERE status = 'confirmed'"
+    },
+    {
+     "columns": [
+      [
+       "in_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transfer_pairs_one_confirmed_per_in_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transfer_pairs_one_confirmed_per_in_row ON transfer_pairs ( in_transaction_id ) WHERE status = 'confirmed'"
+    },
+    {
+     "columns": [
+      [
+       "out_transaction_id",
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transfer_pairs_one_confirmed_per_out_row",
+     "partial": 1,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transfer_pairs_one_confirmed_per_out_row ON transfer_pairs ( out_transaction_id ) WHERE status = 'confirmed'"
+    },
+    {
+     "columns": [
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       1
+      ],
+      [
+       null,
+       0,
+       "BINARY",
+       0
+      ]
+     ],
+     "made by": "c",
+     "name": "transfer_pairs_one_per_pair",
+     "partial": 0,
+     "unique": 1,
+     "words": "CREATE UNIQUE INDEX transfer_pairs_one_per_pair ON transfer_pairs ( ifnull ( out_transaction_id , 0 ) , ifnull ( in_transaction_id , 0 ) , ifnull ( out_activity_id , 0 ) , ifnull ( in_activity_id , 0 ) )"
+    }
+   ],
+   "links": [
+    "in_activity_id investment_activity activity_id 0 NO ACTION NO ACTION NONE",
+    "in_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE",
+    "out_activity_id investment_activity activity_id 0 NO ACTION NO ACTION NONE",
+    "out_transaction_id transactions transaction_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "pair_has_a_bank_half: ( out_activity_id IS NULL OR in_activity_id IS NULL )",
+    "pair_in_side_is_one_row: ( ( in_transaction_id IS NULL ) <> ( in_activity_id IS NULL ) )",
+    "pair_made_by_is_known: ( made_by IN ( 'detected' , 'user' ) )",
+    "pair_out_side_is_one_row: ( ( out_transaction_id IS NULL ) <> ( out_activity_id IS NULL ) )",
+    "pair_rows_differ: ( out_transaction_id IS NULL OR in_transaction_id IS NULL OR out_transaction_id <> in_transaction_id )",
+    "pair_status_is_known: ( status IN ( 'confirmed' , 'rejected' ) )"
+   ],
+   "telling words": [],
+   "triggers": [
+    "transfer_pair_only_rejects",
+    "transfer_pair_rows_match",
+    "transfer_pair_rows_not_refund_linked",
+    "transfer_pair_change_not_refund_linked",
+    "deleted_row_not_paired",
+    "deleted_row_keeps_its_pair",
+    "transfer_pair_has_no_mark"
+   ]
+  },
+  "uploads": {
+   "columns": [
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "upload_id",
+     "not null": 0,
+     "place in key": 1,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "account_id",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "uploaded_at",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "file_name",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "first_date",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "last_date",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "rows_added",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "duplicates_skipped",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "pending_skipped",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": "'csv'",
+     "hidden": 0,
+     "name": "method",
+     "not null": 1,
+     "place in key": 0,
+     "type": "TEXT"
+    },
+    {
+     "default": "0",
+     "hidden": 0,
+     "name": "possible_duplicates",
+     "not null": 1,
+     "place in key": 0,
+     "type": "INTEGER"
+    },
+    {
+     "default": null,
+     "hidden": 0,
+     "name": "runs_through",
+     "not null": 0,
+     "place in key": 0,
+     "type": "TEXT"
+    }
+   ],
+   "indexes": [],
+   "links": [
+    "account_id accounts account_id 0 NO ACTION NO ACTION NONE"
+   ],
+   "options": {
+    "strict": 1,
+    "without row number": 0
+   },
+   "rules": [
+    "duplicates_skipped_not_negative: ( duplicates_skipped >= 0 )",
+    "first_date_is_iso: ( first_date IS NULL OR date ( first_date ) IS first_date )",
+    "last_date_is_iso: ( last_date IS NULL OR date ( last_date ) IS last_date )",
+    "last_date_not_before_first: ( first_date IS NULL OR last_date IS NULL OR last_date >= first_date )",
+    "pending_skipped_not_negative: ( pending_skipped >= 0 )",
+    "possible_duplicates_not_negative: ( possible_duplicates >= 0 )",
+    "rows_added_not_negative: ( rows_added >= 0 )",
+    "runs_through_is_a_day_of_a_file: ( runs_through IS NULL OR ( date ( runs_through ) IS runs_through AND method = 'csv' AND runs_through < date ( uploaded_at ) ) )",
+    "upload_method_is_known: ( method IN ( 'csv' , 'simplefin' , 'enable_banking' , 'schwab_api' ) )"
+   ],
+   "telling words": [],
+   "triggers": []
+  }
+ },
+ "triggers": {
+  "balance_snapshots_are_kept": "CREATE TRIGGER balance_snapshots_are_kept BEFORE DELETE ON balance_snapshots BEGIN SELECT RAISE ( ABORT , 'saved balances are never deleted' ) ; END",
+  "balance_snapshots_are_read_only": "CREATE TRIGGER balance_snapshots_are_read_only BEFORE UPDATE ON balance_snapshots BEGIN SELECT RAISE ( ABORT , 'saved balances are never changed' ) ; END",
+  "category_settings_follow_a_rename": "CREATE TRIGGER category_settings_follow_a_rename AFTER UPDATE OF name ON categories WHEN OLD . name <> NEW . name BEGIN INSERT INTO refund_categories ( name ) SELECT NEW . name WHERE OLD . name IN ( SELECT name FROM refund_categories ) AND NEW . name NOT IN ( SELECT name FROM refund_categories ) ; DELETE FROM refund_categories WHERE name = OLD . name ; UPDATE app_settings SET value = NEW . name WHERE key = 'monthly_default_category' AND value = OLD . name ; END",
+  "deleted_copy_looks_like_its_original": "CREATE TRIGGER deleted_copy_looks_like_its_original BEFORE INSERT ON deleted_transactions WHEN NEW . copy_of IS NOT NULL BEGIN SELECT RAISE ( ABORT , 'A copy looks like the deleted row it belongs to.' ) WHERE NOT EXISTS ( SELECT 1 FROM transactions AS copy JOIN transactions AS original ON original . transaction_id = NEW . copy_of WHERE copy . transaction_id = NEW . transaction_id AND copy . source = 'bank' AND original . source = 'bank' AND copy . account_id = original . account_id AND copy . currency = original . currency AND copy . amount_cents = original . amount_cents ) ; END",
+  "deleted_mark_never_changes": "CREATE TRIGGER deleted_mark_never_changes BEFORE UPDATE ON deleted_transactions BEGIN SELECT RAISE ( ABORT , 'A deletion is taken back, never changed.' ) ; END",
+  "deleted_row_keeps_its_pair": "CREATE TRIGGER deleted_row_keeps_its_pair BEFORE UPDATE ON transfer_pairs WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id IN ( OLD . out_transaction_id , OLD . in_transaction_id , NEW . out_transaction_id , NEW . in_transaction_id ) ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction keeps its pair.' ) ; END",
+  "deleted_row_keeps_its_pieces": "CREATE TRIGGER deleted_row_keeps_its_pieces BEFORE DELETE ON transaction_splits WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id = OLD . parent_transaction_id ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction keeps its pieces.' ) ; END",
+  "deleted_row_not_a_new_duplicate": "CREATE TRIGGER deleted_row_not_a_new_duplicate BEFORE INSERT ON possible_duplicates WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id IN ( NEW . transaction_id , NEW . matched_transaction_id ) ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be a possible duplicate.' ) ; END",
+  "deleted_row_not_broken_up": "CREATE TRIGGER deleted_row_not_broken_up BEFORE INSERT ON transaction_splits WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id = NEW . parent_transaction_id ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be broken up.' ) ; END",
+  "deleted_row_not_edited": "CREATE TRIGGER deleted_row_not_edited BEFORE UPDATE ON transactions WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id = OLD . transaction_id ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be changed.' ) ; END",
+  "deleted_row_not_flight_linked": "CREATE TRIGGER deleted_row_not_flight_linked BEFORE INSERT ON flight_links WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id = NEW . transaction_id ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be linked.' ) ; END",
+  "deleted_row_not_item_linked": "CREATE TRIGGER deleted_row_not_item_linked BEFORE INSERT ON item_links WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id = NEW . transaction_id ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be linked.' ) ; END",
+  "deleted_row_not_paired": "CREATE TRIGGER deleted_row_not_paired BEFORE INSERT ON transfer_pairs WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be paired.' ) ; END",
+  "deleted_row_not_refund_linked": "CREATE TRIGGER deleted_row_not_refund_linked BEFORE INSERT ON refund_links WHEN EXISTS ( SELECT 1 FROM deleted_transactions WHERE transaction_id IN ( NEW . refund_transaction_id , NEW . purchase_transaction_id ) ) BEGIN SELECT RAISE ( ABORT , 'A deleted transaction cannot be linked.' ) ; END",
+  "duplicate_mark_change_not_on_a_refund_link": "CREATE TRIGGER duplicate_mark_change_not_on_a_refund_link BEFORE UPDATE ON possible_duplicates WHEN NEW . status IN ( 'waiting' , 'confirmed' ) BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot be hidden' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id = NEW . transaction_id OR purchase_transaction_id = NEW . transaction_id ) ; END",
+  "duplicate_mark_not_on_a_refund_link": "CREATE TRIGGER duplicate_mark_not_on_a_refund_link BEFORE INSERT ON possible_duplicates WHEN NEW . status IN ( 'waiting' , 'confirmed' ) BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot be hidden' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id = NEW . transaction_id OR purchase_transaction_id = NEW . transaction_id ) ; END",
+  "flight_link_fits_its_row": "CREATE TRIGGER flight_link_fits_its_row BEFORE INSERT ON flight_links BEGIN SELECT RAISE ( ABORT , 'A split receipt is linked through its pieces, not as a whole' ) WHERE NEW . split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE NEW . split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . split_id AND parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'A row in a transfer cannot be linked to a flight' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id = NEW . transaction_id OR in_transaction_id = NEW . transaction_id ) ) ; END",
+  "flight_links_cannot_be_updated": "CREATE TRIGGER flight_links_cannot_be_updated BEFORE UPDATE ON flight_links BEGIN SELECT RAISE ( ABORT , 'A flight link cannot be changed; remove it and add it again' ) ; END",
+  "fx_rates_are_read_only": "CREATE TRIGGER fx_rates_are_read_only BEFORE UPDATE ON fx_rates BEGIN SELECT RAISE ( ABORT , 'Exchange rates are never overwritten' ) ; END",
+  "holding_snapshots_are_kept": "CREATE TRIGGER holding_snapshots_are_kept BEFORE DELETE ON holding_snapshots BEGIN SELECT RAISE ( ABORT , 'saved holdings are never deleted' ) ; END",
+  "holding_snapshots_are_read_only": "CREATE TRIGGER holding_snapshots_are_read_only BEFORE UPDATE ON holding_snapshots BEGIN SELECT RAISE ( ABORT , 'saved holdings are never changed' ) ; END",
+  "investment_activity_is_read_only": "CREATE TRIGGER investment_activity_is_read_only BEFORE UPDATE ON investment_activity BEGIN SELECT RAISE ( ABORT , 'investment activity is read-only' ) ; END",
+  "item_link_change_fits_its_row": "CREATE TRIGGER item_link_change_fits_its_row BEFORE UPDATE ON item_links BEGIN SELECT RAISE ( ABORT , 'A split receipt is linked through its pieces, not as a whole' ) WHERE NEW . split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE NEW . split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . split_id AND parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'A sale must be money coming in' ) WHERE NEW . role = 'sale' AND COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . transaction_id ) ) <= 0 ; SELECT RAISE ( ABORT , 'A purchase, cost, or fee must be money going out' ) WHERE NEW . role <> 'sale' AND COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . transaction_id ) ) > 0 ; SELECT RAISE ( ABORT , 'A row in a transfer cannot be linked to an item' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id = NEW . transaction_id OR in_transaction_id = NEW . transaction_id ) ) ; END",
+  "item_link_change_not_on_a_linked_refund": "CREATE TRIGGER item_link_change_not_on_a_linked_refund BEFORE UPDATE OF transaction_id , split_id ON item_links BEGIN SELECT RAISE ( ABORT , 'A refund linked to its purchase cannot be linked to an item' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id = NEW . transaction_id AND refund_split_id IS NEW . split_id ) ; END",
+  "item_link_fits_its_row": "CREATE TRIGGER item_link_fits_its_row BEFORE INSERT ON item_links BEGIN SELECT RAISE ( ABORT , 'A split receipt is linked through its pieces, not as a whole' ) WHERE NEW . split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE NEW . split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . split_id AND parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'A sale must be money coming in' ) WHERE NEW . role = 'sale' AND COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . transaction_id ) ) <= 0 ; SELECT RAISE ( ABORT , 'A purchase, cost, or fee must be money going out' ) WHERE NEW . role <> 'sale' AND COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . transaction_id ) ) > 0 ; SELECT RAISE ( ABORT , 'A row in a transfer cannot be linked to an item' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id = NEW . transaction_id OR in_transaction_id = NEW . transaction_id ) ) ; END",
+  "item_link_not_on_a_linked_refund": "CREATE TRIGGER item_link_not_on_a_linked_refund BEFORE INSERT ON item_links BEGIN SELECT RAISE ( ABORT , 'A refund linked to its purchase cannot be linked to an item' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id = NEW . transaction_id AND refund_split_id IS NEW . split_id ) ; END",
+  "manual_row_edits_are_limited": "CREATE TRIGGER manual_row_edits_are_limited BEFORE UPDATE ON transactions WHEN OLD . source = 'manual' BEGIN SELECT RAISE ( ABORT , 'Only the date, amount, and description of a manual row can change' ) WHERE NEW . transaction_id IS NOT OLD . transaction_id OR NEW . account_id IS NOT OLD . account_id OR NEW . upload_id IS NOT OLD . upload_id OR NEW . currency IS NOT OLD . currency OR NEW . source IS NOT OLD . source OR NEW . fingerprint IS NOT OLD . fingerprint OR NEW . occurrence IS NOT OLD . occurrence ; SELECT RAISE ( ABORT , 'A manual row cannot be 0.00' ) WHERE NEW . amount_cents = 0 ; SELECT RAISE ( ABORT , 'A broken-up row keeps its amount; undo the break up first' ) WHERE NEW . amount_cents <> OLD . amount_cents AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = OLD . transaction_id ) ; SELECT RAISE ( ABORT , 'A row in a transfer keeps its date and amount' ) WHERE ( NEW . amount_cents <> OLD . amount_cents OR NEW . txn_date <> OLD . txn_date ) AND EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id = OLD . transaction_id OR in_transaction_id = OLD . transaction_id ) ) ; SELECT RAISE ( ABORT , 'A linked row cannot change between money in and money out' ) WHERE ( NEW . amount_cents > 0 ) <> ( OLD . amount_cents > 0 ) AND EXISTS ( SELECT 1 FROM item_links WHERE transaction_id = OLD . transaction_id ) ; END",
+  "manual_row_not_flipped_in_omit_link": "CREATE TRIGGER manual_row_not_flipped_in_omit_link BEFORE UPDATE ON transactions WHEN OLD . source = 'manual' AND ( NEW . amount_cents > 0 ) <> ( OLD . amount_cents > 0 ) BEGIN SELECT RAISE ( ABORT , 'A row in an omit link cannot change between money in and money out' ) WHERE EXISTS ( SELECT 1 FROM omit_links WHERE out_transaction_id = OLD . transaction_id OR in_transaction_id = OLD . transaction_id ) ; END",
+  "manual_row_not_flipped_in_refund_link": "CREATE TRIGGER manual_row_not_flipped_in_refund_link BEFORE UPDATE ON transactions WHEN OLD . source = 'manual' AND ( NEW . amount_cents > 0 ) <> ( OLD . amount_cents > 0 ) BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot change between money in and money out' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id = OLD . transaction_id OR purchase_transaction_id = OLD . transaction_id ) ; END",
+  "mark_fits_the_direction": "CREATE TRIGGER mark_fits_the_direction BEFORE INSERT ON brokerage_marks BEGIN SELECT RAISE ( ABORT , 'Income and gifts are money in, and sent money is money out' ) WHERE NOT EXISTS ( SELECT 1 FROM investment_activity AS activity WHERE activity . activity_id = NEW . activity_id AND CASE NEW . kind WHEN 'sent' THEN activity . amount_cents < 0 ELSE activity . amount_cents > 0 END ) ; END",
+  "mark_is_no_half_of_a_transfer": "CREATE TRIGGER mark_is_no_half_of_a_transfer BEFORE INSERT ON brokerage_marks BEGIN SELECT RAISE ( ABORT , 'Half of a confirmed transfer cannot be marked' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND NEW . activity_id IN ( out_activity_id , in_activity_id ) ) ; END",
+  "mark_only_changes_its_category": "CREATE TRIGGER mark_only_changes_its_category BEFORE UPDATE ON brokerage_marks BEGIN SELECT RAISE ( ABORT , 'Only the category of a mark can change' ) WHERE NEW . activity_id <> OLD . activity_id OR NEW . kind <> OLD . kind OR NEW . gift_for IS NOT OLD . gift_for OR NEW . sent_to IS NOT OLD . sent_to OR NEW . marked_at <> OLD . marked_at ; END",
+  "omit_link_fits_its_rows": "CREATE TRIGGER omit_link_fits_its_rows BEFORE INSERT ON omit_links BEGIN SELECT RAISE ( ABORT , 'A split receipt is linked through its pieces, not as a whole' ) WHERE ( NEW . out_split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . out_transaction_id ) ) OR ( NEW . in_split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . in_transaction_id ) ) ; SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE ( NEW . out_split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . out_split_id AND parent_transaction_id = NEW . out_transaction_id ) ) OR ( NEW . in_split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . in_split_id AND parent_transaction_id = NEW . in_transaction_id ) ) ; SELECT RAISE ( ABORT , 'The first row must be money going out' ) WHERE COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . out_split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . out_transaction_id ) ) >= 0 ; SELECT RAISE ( ABORT , 'The second row must be money coming in' ) WHERE COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . in_split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . in_transaction_id ) ) <= 0 ; SELECT RAISE ( ABORT , 'A row in a transfer cannot be linked this way' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) OR in_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) ) ) ; END",
+  "omit_links_cannot_be_updated": "CREATE TRIGGER omit_links_cannot_be_updated BEFORE UPDATE ON omit_links BEGIN SELECT RAISE ( ABORT , 'An omit link cannot be changed; remove it and add it again' ) ; END",
+  "person_gets_own_set": "CREATE TRIGGER person_gets_own_set AFTER INSERT ON people BEGIN INSERT INTO person_sets ( set_id ) VALUES ( NEW . person_id ) ; INSERT INTO person_set_members ( set_id , person_id ) VALUES ( NEW . person_id , NEW . person_id ) ; END",
+  "person_id_never_changes": "CREATE TRIGGER person_id_never_changes BEFORE UPDATE OF person_id ON people WHEN NEW . person_id IS NOT OLD . person_id BEGIN SELECT RAISE ( ABORT , 'The id of a person never changes.' ) ; END",
+  "place_parent_is_top_level_on_insert": "CREATE TRIGGER place_parent_is_top_level_on_insert BEFORE INSERT ON places WHEN NEW . parent_id IS NOT NULL BEGIN SELECT RAISE ( ABORT , 'A place can only sit under a top-level place' ) WHERE EXISTS ( SELECT 1 FROM places WHERE place_id = NEW . parent_id AND parent_id IS NOT NULL ) ; END",
+  "place_parent_is_top_level_on_update": "CREATE TRIGGER place_parent_is_top_level_on_update BEFORE UPDATE OF parent_id ON places WHEN NEW . parent_id IS NOT NULL BEGIN SELECT RAISE ( ABORT , 'A place can only sit under a top-level place' ) WHERE EXISTS ( SELECT 1 FROM places WHERE place_id = NEW . parent_id AND parent_id IS NOT NULL ) ; SELECT RAISE ( ABORT , 'A place with places under it cannot be given a parent' ) WHERE EXISTS ( SELECT 1 FROM places WHERE parent_id = NEW . place_id ) ; END",
+  "possible_duplicate_rows_match": "CREATE TRIGGER possible_duplicate_rows_match BEFORE INSERT ON possible_duplicates BEGIN SELECT RAISE ( ABORT , 'A possible duplicate must be two bank rows of one account with the same amount and currency, from different methods' ) WHERE NOT EXISTS ( SELECT 1 FROM transactions AS marked JOIN uploads AS marked_upload ON marked_upload . upload_id = marked . upload_id JOIN transactions AS matched ON matched . transaction_id = NEW . matched_transaction_id JOIN uploads AS matched_upload ON matched_upload . upload_id = matched . upload_id WHERE marked . transaction_id = NEW . transaction_id AND marked . source = 'bank' AND matched . source = 'bank' AND marked . account_id = matched . account_id AND marked . currency = matched . currency AND marked . amount_cents = matched . amount_cents AND marked_upload . method <> matched_upload . method ) ; END",
+  "refund_link_clears_no_purchase": "CREATE TRIGGER refund_link_clears_no_purchase AFTER INSERT ON refund_links BEGIN DELETE FROM refunds_without_purchase WHERE transaction_id = NEW . refund_transaction_id AND split_id IS NEW . refund_split_id ; END",
+  "refund_link_fits_its_rows": "CREATE TRIGGER refund_link_fits_its_rows BEFORE INSERT ON refund_links BEGIN SELECT RAISE ( ABORT , 'A split receipt is linked through its pieces, not as a whole' ) WHERE ( NEW . refund_split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . refund_transaction_id ) ) OR ( NEW . purchase_split_id IS NULL AND EXISTS ( SELECT 1 FROM transaction_splits WHERE parent_transaction_id = NEW . purchase_transaction_id ) ) ; SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE ( NEW . refund_split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . refund_split_id AND parent_transaction_id = NEW . refund_transaction_id ) ) OR ( NEW . purchase_split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . purchase_split_id AND parent_transaction_id = NEW . purchase_transaction_id ) ) ; SELECT RAISE ( ABORT , 'A refund must be money coming in' ) WHERE COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . refund_split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . refund_transaction_id ) ) <= 0 ; SELECT RAISE ( ABORT , 'A purchase must be money going out' ) WHERE COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . purchase_split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . purchase_transaction_id ) ) >= 0 ; SELECT RAISE ( ABORT , 'A row in a transfer cannot be linked to a refund or purchase' ) WHERE EXISTS ( SELECT 1 FROM transfer_pairs WHERE status = 'confirmed' AND ( out_transaction_id IN ( NEW . refund_transaction_id , NEW . purchase_transaction_id ) OR in_transaction_id IN ( NEW . refund_transaction_id , NEW . purchase_transaction_id ) ) ) ; SELECT RAISE ( ABORT , 'A row hidden as a possible duplicate cannot be linked' ) WHERE EXISTS ( SELECT 1 FROM possible_duplicates WHERE status IN ( 'waiting' , 'confirmed' ) AND transaction_id IN ( NEW . refund_transaction_id , NEW . purchase_transaction_id ) ) ; SELECT RAISE ( ABORT , 'A refund that is linked to an item cannot have a purchase' ) WHERE EXISTS ( SELECT 1 FROM item_links WHERE transaction_id = NEW . refund_transaction_id AND split_id IS NEW . refund_split_id ) ; END",
+  "refund_links_cannot_be_updated": "CREATE TRIGGER refund_links_cannot_be_updated BEFORE UPDATE ON refund_links BEGIN SELECT RAISE ( ABORT , 'A refund link cannot be changed; remove it and add it again' ) ; END",
+  "refund_without_purchase_fits_its_row": "CREATE TRIGGER refund_without_purchase_fits_its_row BEFORE INSERT ON refunds_without_purchase BEGIN SELECT RAISE ( ABORT , 'That piece belongs to a different transaction' ) WHERE NEW . split_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM transaction_splits WHERE split_id = NEW . split_id AND parent_transaction_id = NEW . transaction_id ) ; SELECT RAISE ( ABORT , 'Only money coming in can have no purchase' ) WHERE COALESCE ( ( SELECT amount_cents FROM transaction_splits WHERE split_id = NEW . split_id ) , ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . transaction_id ) ) <= 0 ; END",
+  "set_members_never_change_by_adding": "CREATE TRIGGER set_members_never_change_by_adding BEFORE INSERT ON person_set_members WHEN NEW . set_id IN ( SELECT set_id FROM person_sets_in_use ) BEGIN SELECT RAISE ( ABORT , 'The people of a set in use never change.' ) ; END",
+  "set_members_never_change_by_editing": "CREATE TRIGGER set_members_never_change_by_editing BEFORE UPDATE ON person_set_members WHEN OLD . set_id IN ( SELECT set_id FROM person_sets_in_use ) OR NEW . set_id IN ( SELECT set_id FROM person_sets_in_use ) BEGIN SELECT RAISE ( ABORT , 'The people of a set in use never change.' ) ; END",
+  "set_members_never_change_by_removing": "CREATE TRIGGER set_members_never_change_by_removing BEFORE DELETE ON person_set_members WHEN OLD . set_id IN ( SELECT set_id FROM person_sets_in_use ) BEGIN SELECT RAISE ( ABORT , 'The people of a set in use never change.' ) ; END",
+  "split_piece_amount_is_fixed": "CREATE TRIGGER split_piece_amount_is_fixed BEFORE UPDATE OF amount_cents , parent_transaction_id ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'split pieces cannot be changed; save a new split instead' ) ; END",
+  "split_piece_parent_not_flight_linked": "CREATE TRIGGER split_piece_parent_not_flight_linked BEFORE INSERT ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'Move the receipt''s flight link onto its pieces first' ) WHERE EXISTS ( SELECT 1 FROM flight_links WHERE transaction_id = NEW . parent_transaction_id AND split_id IS NULL ) ; END",
+  "split_piece_parent_not_linked": "CREATE TRIGGER split_piece_parent_not_linked BEFORE INSERT ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'Move the receipt''s item link onto its pieces first' ) WHERE EXISTS ( SELECT 1 FROM item_links WHERE transaction_id = NEW . parent_transaction_id AND split_id IS NULL ) ; END",
+  "split_piece_parent_not_omit_linked": "CREATE TRIGGER split_piece_parent_not_omit_linked BEFORE INSERT ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'A row in an omit link cannot be broken up' ) WHERE EXISTS ( SELECT 1 FROM omit_links WHERE ( out_transaction_id = NEW . parent_transaction_id AND out_split_id IS NULL ) OR ( in_transaction_id = NEW . parent_transaction_id AND in_split_id IS NULL ) ) ; END",
+  "split_piece_parent_not_refund_linked": "CREATE TRIGGER split_piece_parent_not_refund_linked BEFORE INSERT ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot be broken up' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE ( refund_transaction_id = NEW . parent_transaction_id AND refund_split_id IS NULL ) OR ( purchase_transaction_id = NEW . parent_transaction_id AND purchase_split_id IS NULL ) ) ; END",
+  "split_piece_sign_matches_parent": "CREATE TRIGGER split_piece_sign_matches_parent BEFORE INSERT ON transaction_splits BEGIN SELECT RAISE ( ABORT , 'split piece must have the same sign as its transaction' ) WHERE ( SELECT amount_cents FROM transactions WHERE transaction_id = NEW . parent_transaction_id ) = 0 OR ( NEW . amount_cents > 0 ) <> ( SELECT amount_cents > 0 FROM transactions WHERE transaction_id = NEW . parent_transaction_id ) ; END",
+  "split_version_links_are_fixed": "CREATE TRIGGER split_version_links_are_fixed BEFORE UPDATE ON split_version_links BEGIN SELECT RAISE ( ABORT , 'Split history is never changed' ) ; END",
+  "split_version_links_are_kept": "CREATE TRIGGER split_version_links_are_kept BEFORE DELETE ON split_version_links BEGIN SELECT RAISE ( ABORT , 'Split history is never deleted' ) ; END",
+  "split_version_pieces_are_fixed": "CREATE TRIGGER split_version_pieces_are_fixed BEFORE UPDATE ON split_version_pieces BEGIN SELECT RAISE ( ABORT , 'Split history is never changed' ) ; END",
+  "split_version_pieces_are_kept": "CREATE TRIGGER split_version_pieces_are_kept BEFORE DELETE ON split_version_pieces BEGIN SELECT RAISE ( ABORT , 'Split history is never deleted' ) ; END",
+  "split_versions_are_kept": "CREATE TRIGGER split_versions_are_kept BEFORE DELETE ON split_versions BEGIN SELECT RAISE ( ABORT , 'Split history is never deleted' ) ; END",
+  "split_versions_end_once": "CREATE TRIGGER split_versions_end_once BEFORE UPDATE ON split_versions BEGIN SELECT RAISE ( ABORT , 'A split version can only be marked as ended, once' ) WHERE NOT ( OLD . end_kind IS NULL AND NEW . end_kind IS NOT NULL AND NEW . version_id = OLD . version_id AND NEW . transaction_id = OLD . transaction_id AND NEW . version_number = OLD . version_number AND NEW . saved_at IS OLD . saved_at ) ; END",
+  "transactions_are_read_only": "CREATE TRIGGER transactions_are_read_only BEFORE UPDATE ON transactions WHEN OLD . source = 'bank' BEGIN SELECT RAISE ( ABORT , 'Bank rows are read-only; put corrections in overrides.' ) ; END",
+  "transfer_pair_change_not_refund_linked": "CREATE TRIGGER transfer_pair_change_not_refund_linked BEFORE UPDATE ON transfer_pairs WHEN NEW . status = 'confirmed' BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot be a transfer' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) OR purchase_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) ) ; END",
+  "transfer_pair_has_no_mark": "CREATE TRIGGER transfer_pair_has_no_mark BEFORE INSERT ON transfer_pairs WHEN NEW . status = 'confirmed' BEGIN SELECT RAISE ( ABORT , 'A marked brokerage row cannot be half of a transfer' ) WHERE EXISTS ( SELECT 1 FROM brokerage_marks WHERE activity_id IN ( NEW . out_activity_id , NEW . in_activity_id ) ) ; END",
+  "transfer_pair_only_rejects": "CREATE TRIGGER transfer_pair_only_rejects BEFORE UPDATE ON transfer_pairs BEGIN SELECT RAISE ( ABORT , 'A transfer pair can only change from confirmed to rejected' ) WHERE NOT ( OLD . status = 'confirmed' AND NEW . status = 'rejected' AND NEW . pair_id = OLD . pair_id AND NEW . out_transaction_id IS OLD . out_transaction_id AND NEW . in_transaction_id IS OLD . in_transaction_id AND NEW . out_activity_id IS OLD . out_activity_id AND NEW . in_activity_id IS OLD . in_activity_id AND NEW . made_by = OLD . made_by AND NEW . created_at = OLD . created_at ) ; END",
+  "transfer_pair_rows_match": "CREATE TRIGGER transfer_pair_rows_match BEFORE INSERT ON transfer_pairs BEGIN SELECT RAISE ( ABORT , 'A transfer pair must be money out and money in in two accounts' ) WHERE NOT EXISTS ( SELECT 1 FROM ( SELECT account_id , amount_cents , currency FROM transactions WHERE transaction_id = NEW . out_transaction_id UNION ALL SELECT account_id , amount_cents , currency FROM investment_activity WHERE activity_id = NEW . out_activity_id ) AS out_row JOIN ( SELECT account_id , amount_cents , currency FROM transactions WHERE transaction_id = NEW . in_transaction_id UNION ALL SELECT account_id , amount_cents , currency FROM investment_activity WHERE activity_id = NEW . in_activity_id ) AS in_row WHERE out_row . amount_cents < 0 AND in_row . amount_cents > 0 AND in_row . account_id <> out_row . account_id AND ( in_row . currency <> out_row . currency OR in_row . amount_cents = - out_row . amount_cents ) ) ; END",
+  "transfer_pair_rows_not_refund_linked": "CREATE TRIGGER transfer_pair_rows_not_refund_linked BEFORE INSERT ON transfer_pairs WHEN NEW . status = 'confirmed' BEGIN SELECT RAISE ( ABORT , 'A row linked to a refund or purchase cannot be a transfer' ) WHERE EXISTS ( SELECT 1 FROM refund_links WHERE refund_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) OR purchase_transaction_id IN ( NEW . out_transaction_id , NEW . in_transaction_id ) ) ; END"
+ },
+ "views": {
+  "person_sets_in_use": "CREATE VIEW person_sets_in_use AS SELECT owner AS set_id FROM accounts UNION SELECT paid_by FROM overrides WHERE paid_by IS NOT NULL UNION SELECT funded_by FROM overrides WHERE funded_by IS NOT NULL UNION SELECT for_people FROM overrides WHERE for_people IS NOT NULL UNION SELECT gift_for FROM overrides WHERE gift_for IS NOT NULL UNION SELECT for_people FROM transaction_splits WHERE for_people IS NOT NULL UNION SELECT set_id FROM everybody_since UNION SELECT gift_for FROM brokerage_marks WHERE gift_for IS NOT NULL UNION SELECT for_people FROM outside_estimates UNION SELECT person FROM stays UNION SELECT travelers FROM flights",
+  "v_effective_transactions": "CREATE VIEW v_effective_transactions AS WITH linked_rows AS MATERIALIZED ( SELECT * FROM v_transactions_before_links WHERE transaction_id IN ( SELECT refund_transaction_id FROM refund_links UNION SELECT purchase_transaction_id FROM refund_links ) ) , working_links AS MATERIALIZED ( SELECT link . refund_link_id , link . purchase_transaction_id , link . purchase_split_id , refund . txn_date AS refund_txn_date , purchase . txn_date , purchase . category , purchase . category_group , purchase . extra_categories , purchase . extras_source , purchase . paid_by , purchase . funded_by , purchase . for_whom , purchase . place_id , purchase . place_name , purchase . place_source , purchase . omit_from_map , purchase . flight_id , purchase . item_id , purchase . item_role , purchase . item_name , purchase . for_people FROM refund_links AS link JOIN linked_rows AS refund ON refund . transaction_id = link . refund_transaction_id AND refund . split_id IS link . refund_split_id JOIN linked_rows AS purchase ON purchase . transaction_id = link . purchase_transaction_id AND purchase . split_id IS link . purchase_split_id WHERE refund . category <> 'transfer' AND purchase . category <> 'transfer' AND refund . item_role IS NOT 'sale' ) , refunds_of_a_purchase AS MATERIALIZED ( SELECT purchase_transaction_id , purchase_split_id , COUNT ( * ) AS refund_count , MAX ( refund_txn_date ) AS latest_refund_date FROM working_links GROUP BY purchase_transaction_id , purchase_split_id ) SELECT own . transaction_id , own . split_id , own . piece_number , own . account_id , own . owner , own . txn_date , own . amount_cents , own . currency , own . description , own . source , CASE WHEN works . refund_link_id IS NULL THEN own . category ELSE works . category END AS category , own . notes , CASE WHEN works . refund_link_id IS NULL THEN own . for_whom ELSE works . for_whom END AS for_whom , CASE WHEN works . refund_link_id IS NULL THEN own . paid_by ELSE works . paid_by END AS paid_by , CASE WHEN works . refund_link_id IS NULL THEN own . funded_by ELSE works . funded_by END AS funded_by , own . account_name , own . account_type , CASE WHEN works . refund_link_id IS NULL THEN own . item_id ELSE works . item_id END AS item_id , CASE WHEN works . refund_link_id IS NULL THEN own . item_role ELSE works . item_role END AS item_role , CASE WHEN works . refund_link_id IS NULL THEN own . item_name ELSE works . item_name END AS item_name , own . has_split_history , CASE WHEN works . refund_link_id IS NULL THEN own . money_in_kind ELSE 'refund' END AS money_in_kind , own . original_amount_cents , own . piece_count , CASE WHEN works . refund_link_id IS NULL THEN own . category_source ELSE 'refund' END AS category_source , CASE WHEN works . refund_link_id IS NULL THEN own . rule_id END AS rule_id , CASE WHEN works . refund_link_id IS NULL THEN own . rule_pattern END AS rule_pattern , own . is_monthly , CASE WHEN works . refund_link_id IS NULL THEN own . needs_review ELSE 0 END AS needs_review , CASE WHEN works . refund_link_id IS NULL THEN own . review_reason END AS review_reason , own . transfer_pair_id , own . transfer_partner_id , own . transfer_made_by , own . partner_txn_date , own . partner_account_name , own . partner_owner , CASE WHEN works . refund_link_id IS NULL THEN own . place_id ELSE works . place_id END AS place_id , CASE WHEN works . refund_link_id IS NULL THEN own . place_name ELSE works . place_name END AS place_name , CASE WHEN works . refund_link_id IS NULL THEN own . place_source ELSE works . place_source END AS place_source , CASE WHEN works . refund_link_id IS NULL THEN own . omit_from_map ELSE works . omit_from_map END AS omit_from_map , CASE WHEN works . refund_link_id IS NULL THEN own . flight_id ELSE works . flight_id END AS flight_id , own . bank_category , own . claude_category , own . claude_note , own . claude_knows_merchant , own . claude_clue , own . claude_saved_at , own . claude_how_decided , CASE WHEN works . refund_link_id IS NULL THEN own . category_group ELSE works . category_group END AS category_group , CASE WHEN works . refund_link_id IS NULL THEN own . extra_categories ELSE works . extra_categories END AS extra_categories , own . matching_rule_id , CASE WHEN works . refund_link_id IS NULL THEN own . extras_source ELSE works . extras_source END AS extras_source , own . kind_is_default , CASE WHEN works . refund_link_id IS NULL THEN own . for_people ELSE works . for_people END AS for_people , COALESCE ( works . txn_date , own . txn_date ) AS counts_on , link . refund_link_id , CASE WHEN link . refund_link_id IS NOT NULL AND works . refund_link_id IS NULL THEN 1 ELSE 0 END AS refund_link_on_hold , ( SELECT purchase . txn_date FROM transactions AS purchase WHERE purchase . transaction_id = link . purchase_transaction_id ) AS purchase_txn_date , COALESCE ( refunds . refund_count , 0 ) AS refund_count , refunds . latest_refund_date , EXISTS ( SELECT 1 FROM refunds_without_purchase AS none WHERE none . transaction_id = own . transaction_id AND none . split_id IS own . split_id ) AS has_no_purchase , own . category AS own_category , own . category_group AS own_category_group , own . category_source AS own_category_source , own . rule_id AS own_rule_id , own . rule_pattern AS own_rule_pattern , own . needs_review AS own_needs_review , own . review_reason AS own_review_reason , own . extra_categories AS own_extra_categories , own . extras_source AS own_extras_source , own . paid_by AS own_paid_by , own . funded_by AS own_funded_by , own . for_whom AS own_for_whom , own . place_id AS own_place_id , own . place_name AS own_place_name , own . place_source AS own_place_source , own . omit_from_map AS own_omit_from_map , own . flight_id AS own_flight_id , own . item_id AS own_item_id , own . item_role AS own_item_role , own . item_name AS own_item_name FROM v_transactions_before_links AS own LEFT JOIN refund_links AS link ON link . refund_transaction_id = own . transaction_id AND link . refund_split_id IS own . split_id LEFT JOIN working_links AS works ON works . refund_link_id = link . refund_link_id LEFT JOIN refunds_of_a_purchase AS refunds ON refunds . purchase_transaction_id = own . transaction_id AND refunds . purchase_split_id IS own . split_id",
+  "v_refunds_when_they_arrived": "CREATE VIEW v_refunds_when_they_arrived AS WITH income_categories AS MATERIALIZED ( SELECT category FROM v_effective_transactions WHERE category NOT IN ( 'transfer' , 'uncategorized' ) GROUP BY category HAVING SUM ( COALESCE ( money_in_kind , '' ) = 'income' ) > SUM ( amount_cents < 0 OR COALESCE ( money_in_kind , '' ) = 'refund' ) ) , rows AS ( SELECT * , refund_link_id IS NOT NULL AND refund_link_on_hold = 0 AND ( own_category = 'uncategorized' OR own_category IN ( SELECT category FROM income_categories ) ) AS uses_purchase_category FROM v_effective_transactions ) SELECT rows . transaction_id , rows . split_id , rows . piece_number , rows . account_id , rows . owner , rows . txn_date , rows . amount_cents , rows . currency , rows . description , rows . source , CASE WHEN rows . uses_purchase_category THEN rows . category ELSE rows . own_category END AS category , rows . notes , rows . own_for_whom AS for_whom , rows . own_paid_by AS paid_by , rows . own_funded_by AS funded_by , rows . account_name , rows . account_type , rows . own_item_id AS item_id , rows . own_item_role AS item_role , rows . own_item_name AS item_name , rows . has_split_history , rows . money_in_kind , rows . original_amount_cents , rows . piece_count , CASE WHEN rows . uses_purchase_category THEN rows . category_source ELSE rows . own_category_source END AS category_source , rows . own_rule_id AS rule_id , rows . own_rule_pattern AS rule_pattern , rows . is_monthly , rows . own_needs_review AS needs_review , rows . own_review_reason AS review_reason , rows . transfer_pair_id , rows . transfer_partner_id , rows . transfer_made_by , rows . partner_txn_date , rows . partner_account_name , rows . partner_owner , rows . own_place_id AS place_id , rows . own_place_name AS place_name , rows . own_place_source AS place_source , rows . own_omit_from_map AS omit_from_map , rows . own_flight_id AS flight_id , rows . bank_category , rows . claude_category , rows . claude_note , rows . claude_knows_merchant , rows . claude_clue , rows . claude_saved_at , rows . claude_how_decided , CASE WHEN rows . uses_purchase_category THEN rows . category_group ELSE rows . own_category_group END AS category_group , CASE WHEN rows . uses_purchase_category THEN rows . extra_categories ELSE rows . own_extra_categories END AS extra_categories , rows . matching_rule_id , CASE WHEN rows . uses_purchase_category THEN rows . extras_source ELSE rows . own_extras_source END AS extras_source , rows . kind_is_default , rows . for_people , rows . txn_date AS counts_on , rows . refund_link_id , rows . refund_link_on_hold , rows . purchase_txn_date , rows . refund_count , rows . latest_refund_date , rows . has_no_purchase FROM rows",
+  "v_transactions_before_links": "CREATE VIEW v_transactions_before_links AS WITH lowered_rules AS MATERIALIZED ( SELECT rule_id , lower ( pattern ) AS match_text , pattern , category , account_id , place_id , needs_review , direction FROM rules ) , lowered_descriptions AS MATERIALIZED ( SELECT transaction_id , lower ( description ) AS match_text FROM transactions ) , resolved AS ( SELECT t . transaction_id , NULL AS split_id , NULL AS piece_number , t . account_id , a . owner , t . txn_date , t . amount_cents , t . currency , t . description , t . source , CASE WHEN o . category IS NOT NULL THEN o . category WHEN COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NOT NULL THEN 'transfer' WHEN r . rule_id IS NOT NULL THEN r . category WHEN memory . category IS NOT NULL THEN memory . category WHEN cs . knows_merchant = 1 THEN cs . category WHEN m . transaction_id IS NOT NULL THEN ( SELECT value FROM app_settings WHERE key = 'monthly_default_category' ) ELSE 'uncategorized' END AS category , o . notes AS notes , COALESCE ( o . for_whom , 'shared' ) AS for_whom , COALESCE ( o . paid_by , a . owner ) AS paid_by , o . funded_by AS funded_by , a . name AS account_name , a . account_type , l . item_id , l . role AS item_role , i . name AS item_name , EXISTS ( SELECT 1 FROM split_versions AS v WHERE v . transaction_id = t . transaction_id ) AS has_split_history , CASE WHEN t . amount_cents <= 0 THEN NULL WHEN l . role = 'sale' THEN 'income' WHEN o . money_in_kind IS NOT NULL THEN o . money_in_kind WHEN a . account_type = 'credit_card' THEN 'refund' ELSE 'income' END AS kind_before_category , CASE WHEN t . amount_cents <= 0 THEN 0 WHEN l . role = 'sale' THEN 0 WHEN o . money_in_kind IS NOT NULL THEN 0 ELSE 1 END AS kind_is_default , t . amount_cents AS original_amount_cents , NULL AS piece_count , CASE WHEN o . category IS NOT NULL THEN 'hand' WHEN COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NOT NULL THEN 'transfer' WHEN r . rule_id IS NOT NULL THEN CASE WHEN m . transaction_id IS NOT NULL THEN 'monthly' ELSE 'rule' END WHEN memory . category IS NOT NULL THEN 'remembered' WHEN cs . knows_merchant = 1 THEN 'claude' WHEN m . transaction_id IS NOT NULL THEN 'monthly' ELSE 'none' END AS category_source , CASE WHEN o . category IS NULL AND COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NULL THEN r . rule_id END AS rule_id , CASE WHEN o . category IS NULL AND COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NULL THEN r . pattern END AS rule_pattern , CASE WHEN m . transaction_id IS NOT NULL THEN 1 ELSE 0 END AS is_monthly , CASE WHEN o . category IS NOT NULL THEN 0 WHEN COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NOT NULL THEN 0 WHEN r . rule_id IS NOT NULL THEN r . needs_review WHEN memory . category IS NOT NULL THEN 0 WHEN cs . knows_merchant = 1 THEN 0 ELSE 1 END AS needs_review , CASE WHEN o . category IS NOT NULL THEN NULL WHEN COALESCE ( pair_out . pair_id , pair_in . pair_id ) IS NOT NULL THEN NULL WHEN r . rule_id IS NOT NULL THEN CASE WHEN r . needs_review = 1 THEN 'rule' END WHEN memory . category IS NOT NULL THEN NULL WHEN cs . knows_merchant = 1 THEN NULL WHEN m . transaction_id IS NOT NULL THEN 'monthly' ELSE 'none' END AS review_reason , COALESCE ( pair_out . pair_id , pair_in . pair_id ) AS transfer_pair_id , COALESCE ( pair_out . in_transaction_id , pair_in . out_transaction_id ) AS transfer_partner_id , COALESCE ( pair_out . made_by , pair_in . made_by ) AS transfer_made_by , partner . txn_date AS partner_txn_date , partner_account . name AS partner_account_name , partner_account . owner AS partner_owner , row_place . place_id AS place_id , row_place . name AS place_name , CASE WHEN o . place_id IS NOT NULL THEN 'correction' WHEN row_place . place_id IS NOT NULL THEN 'stay' END AS place_source , COALESCE ( o . omit_from_map , 0 ) AS omit_from_map , fl . flight_id AS flight_id , t . bank_category AS bank_category , cs . category AS claude_category , cs . note AS claude_note , cs . knows_merchant AS claude_knows_merchant , cs . deciding_clue AS claude_clue , cs . saved_at AS claude_saved_at , cs . how_decided AS claude_how_decided , CASE WHEN o . extras_by_hand = 1 THEN 'row' WHEN r . rule_id IS NOT NULL THEN 'rule' END AS extras_from , r . rule_id AS matching_rule_id , o . for_people AS chosen_for_people FROM transactions AS t JOIN accounts AS a ON a . account_id = t . account_id LEFT JOIN overrides AS o ON o . transaction_id = t . transaction_id LEFT JOIN category_suggestions AS memory ON memory . transaction_id = t . transaction_id AND memory . split_id IS NULL AND memory . source = 'memory' LEFT JOIN category_suggestions AS cs ON cs . transaction_id = t . transaction_id AND cs . split_id IS NULL AND cs . source = 'claude' LEFT JOIN monthly_charges AS m ON m . transaction_id = t . transaction_id LEFT JOIN item_links AS l ON l . transaction_id = t . transaction_id AND l . split_id IS NULL LEFT JOIN items AS i ON i . item_id = l . item_id LEFT JOIN flight_links AS fl ON fl . transaction_id = t . transaction_id AND fl . split_id IS NULL JOIN lowered_descriptions AS ld ON ld . transaction_id = t . transaction_id LEFT JOIN places AS row_place ON row_place . place_id = COALESCE ( o . place_id , ( SELECT st . place_id FROM stays AS st JOIN places AS stay_place ON stay_place . place_id = st . place_id WHERE st . start_date <= t . txn_date AND ( st . end_date IS NULL OR st . end_date >= t . txn_date ) AND ( st . person = COALESCE ( o . paid_by , a . owner ) OR EXISTS ( SELECT 1 FROM person_set_members AS payer JOIN person_set_members AS guest ON guest . person_id = payer . person_id WHERE payer . set_id = COALESCE ( o . paid_by , a . owner ) AND guest . set_id = st . person ) ) ORDER BY ( st . person <> COALESCE ( o . paid_by , a . owner ) AND ( SELECT COUNT ( * ) FROM person_set_members AS payer WHERE payer . set_id = COALESCE ( o . paid_by , a . owner ) ) > 1 ) , st . start_date DESC , stay_place . parent_id IS NULL , st . stay_id LIMIT 1 ) ) LEFT JOIN lowered_rules AS r ON r . rule_id = ( SELECT lr . rule_id FROM lowered_rules AS lr WHERE CASE WHEN instr ( ld . match_text , lr . match_text ) > 0 THEN rule_matches ( t . description , lr . pattern ) ELSE 0 END = 1 AND ( lr . account_id IS NULL OR lr . account_id = t . account_id ) AND ( lr . place_id IS NULL OR lr . place_id = row_place . place_id OR lr . place_id = row_place . parent_id ) AND ( lr . direction IS NULL OR ( lr . direction = 'out' AND t . amount_cents < 0 ) OR ( lr . direction = 'in' AND t . amount_cents > 0 ) ) ORDER BY lr . place_id IS NULL , lr . account_id IS NULL , lr . direction IS NULL , length ( lr . match_text ) DESC , lr . rule_id LIMIT 1 ) LEFT JOIN transfer_pairs AS pair_out ON pair_out . out_transaction_id = t . transaction_id AND pair_out . status = 'confirmed' LEFT JOIN transfer_pairs AS pair_in ON pair_in . in_transaction_id = t . transaction_id AND pair_in . status = 'confirmed' LEFT JOIN transactions AS partner ON partner . transaction_id = COALESCE ( pair_out . in_transaction_id , pair_in . out_transaction_id ) LEFT JOIN accounts AS partner_account ON partner_account . account_id = partner . account_id WHERE NOT EXISTS ( SELECT 1 FROM transaction_splits AS s WHERE s . parent_transaction_id = t . transaction_id ) AND NOT EXISTS ( SELECT 1 FROM possible_duplicates AS pd WHERE pd . transaction_id = t . transaction_id AND pd . status IN ( 'waiting' , 'confirmed' ) ) AND NOT EXISTS ( SELECT 1 FROM deleted_transactions AS gone WHERE gone . transaction_id = t . transaction_id ) UNION ALL SELECT t . transaction_id , s . split_id , s . piece_number , t . account_id , a . owner , t . txn_date , s . amount_cents , t . currency , t . description , t . source , CASE WHEN s . category IS NOT NULL THEN s . category WHEN o . category IS NOT NULL THEN o . category WHEN r . rule_id IS NOT NULL THEN r . category WHEN memory . category IS NOT NULL THEN memory . category WHEN cs . knows_merchant = 1 THEN cs . category ELSE 'uncategorized' END AS category , COALESCE ( s . notes , o . notes ) AS notes , COALESCE ( s . for_whom , o . for_whom , 'shared' ) AS for_whom , COALESCE ( o . paid_by , a . owner ) AS paid_by , o . funded_by AS funded_by , a . name AS account_name , a . account_type , l . item_id , l . role AS item_role , i . name AS item_name , 1 AS has_split_history , CASE WHEN s . amount_cents <= 0 THEN NULL WHEN l . role = 'sale' THEN 'income' WHEN o . money_in_kind IS NOT NULL THEN o . money_in_kind WHEN a . account_type = 'credit_card' THEN 'refund' ELSE 'income' END AS kind_before_category , CASE WHEN s . amount_cents <= 0 THEN 0 WHEN l . role = 'sale' THEN 0 WHEN o . money_in_kind IS NOT NULL THEN 0 ELSE 1 END AS kind_is_default , t . amount_cents AS original_amount_cents , ( SELECT COUNT ( * ) FROM transaction_splits AS s2 WHERE s2 . parent_transaction_id = t . transaction_id ) AS piece_count , CASE WHEN s . category IS NOT NULL OR o . category IS NOT NULL THEN 'hand' WHEN r . rule_id IS NOT NULL THEN 'rule' WHEN memory . category IS NOT NULL THEN 'remembered' WHEN cs . knows_merchant = 1 THEN 'claude' ELSE 'none' END AS category_source , CASE WHEN s . category IS NULL AND o . category IS NULL THEN r . rule_id END AS rule_id , CASE WHEN s . category IS NULL AND o . category IS NULL THEN r . pattern END AS rule_pattern , 0 AS is_monthly , CASE WHEN s . category IS NOT NULL OR o . category IS NOT NULL THEN 0 WHEN r . rule_id IS NOT NULL THEN r . needs_review WHEN memory . category IS NOT NULL THEN 0 WHEN cs . knows_merchant = 1 THEN 0 ELSE 1 END AS needs_review , CASE WHEN s . category IS NOT NULL OR o . category IS NOT NULL THEN NULL WHEN r . rule_id IS NOT NULL THEN CASE WHEN r . needs_review = 1 THEN 'rule' END WHEN memory . category IS NOT NULL THEN NULL WHEN cs . knows_merchant = 1 THEN NULL ELSE 'none' END AS review_reason , NULL AS transfer_pair_id , NULL AS transfer_partner_id , NULL AS transfer_made_by , NULL AS partner_txn_date , NULL AS partner_account_name , NULL AS partner_owner , row_place . place_id AS place_id , row_place . name AS place_name , CASE WHEN s . place_id IS NOT NULL OR o . place_id IS NOT NULL THEN 'correction' WHEN row_place . place_id IS NOT NULL THEN 'stay' END AS place_source , COALESCE ( s . omit_from_map , o . omit_from_map , 0 ) AS omit_from_map , fl . flight_id AS flight_id , t . bank_category AS bank_category , cs . category AS claude_category , cs . note AS claude_note , cs . knows_merchant AS claude_knows_merchant , cs . deciding_clue AS claude_clue , cs . saved_at AS claude_saved_at , cs . how_decided AS claude_how_decided , CASE WHEN s . extras_by_hand = 1 THEN 'piece' WHEN s . category IS NOT NULL THEN NULL WHEN o . extras_by_hand = 1 THEN 'row' WHEN r . rule_id IS NOT NULL THEN 'rule' END AS extras_from , r . rule_id AS matching_rule_id , COALESCE ( s . for_people , o . for_people ) AS chosen_for_people FROM transaction_splits AS s JOIN transactions AS t ON t . transaction_id = s . parent_transaction_id JOIN accounts AS a ON a . account_id = t . account_id LEFT JOIN overrides AS o ON o . transaction_id = t . transaction_id LEFT JOIN category_suggestions AS memory ON memory . split_id = s . split_id AND memory . source = 'memory' LEFT JOIN category_suggestions AS cs ON cs . split_id = s . split_id AND cs . source = 'claude' LEFT JOIN item_links AS l ON l . split_id = s . split_id LEFT JOIN items AS i ON i . item_id = l . item_id LEFT JOIN flight_links AS fl ON fl . split_id = s . split_id LEFT JOIN places AS row_place ON row_place . place_id = COALESCE ( s . place_id , o . place_id , ( SELECT st . place_id FROM stays AS st JOIN places AS stay_place ON stay_place . place_id = st . place_id WHERE st . start_date <= t . txn_date AND ( st . end_date IS NULL OR st . end_date >= t . txn_date ) AND ( st . person = COALESCE ( o . paid_by , a . owner ) OR EXISTS ( SELECT 1 FROM person_set_members AS payer JOIN person_set_members AS guest ON guest . person_id = payer . person_id WHERE payer . set_id = COALESCE ( o . paid_by , a . owner ) AND guest . set_id = st . person ) ) ORDER BY ( st . person <> COALESCE ( o . paid_by , a . owner ) AND ( SELECT COUNT ( * ) FROM person_set_members AS payer WHERE payer . set_id = COALESCE ( o . paid_by , a . owner ) ) > 1 ) , st . start_date DESC , stay_place . parent_id IS NULL , st . stay_id LIMIT 1 ) ) LEFT JOIN lowered_rules AS r ON r . rule_id = ( SELECT lr . rule_id FROM lowered_rules AS lr WHERE CASE WHEN instr ( lower ( t . description ) , lr . match_text ) > 0 THEN rule_matches ( t . description , lr . pattern ) ELSE 0 END = 1 AND ( lr . account_id IS NULL OR lr . account_id = t . account_id ) AND ( lr . place_id IS NULL OR lr . place_id = row_place . place_id OR lr . place_id = row_place . parent_id ) AND ( lr . direction IS NULL OR ( lr . direction = 'out' AND t . amount_cents < 0 ) OR ( lr . direction = 'in' AND t . amount_cents > 0 ) ) ORDER BY lr . place_id IS NULL , lr . account_id IS NULL , lr . direction IS NULL , length ( lr . match_text ) DESC , lr . rule_id LIMIT 1 ) WHERE NOT EXISTS ( SELECT 1 FROM possible_duplicates AS pd WHERE pd . transaction_id = t . transaction_id AND pd . status IN ( 'waiting' , 'confirmed' ) ) AND NOT EXISTS ( SELECT 1 FROM deleted_transactions AS gone WHERE gone . transaction_id = t . transaction_id ) ) SELECT resolved . transaction_id , resolved . split_id , resolved . piece_number , resolved . account_id , resolved . owner , resolved . txn_date , resolved . amount_cents , resolved . currency , resolved . description , resolved . source , resolved . category , resolved . notes , resolved . for_whom , resolved . paid_by , resolved . funded_by , resolved . account_name , resolved . account_type , resolved . item_id , resolved . item_role , resolved . item_name , resolved . has_split_history , CASE WHEN resolved . kind_is_default = 1 AND resolved . category IN ( SELECT name FROM refund_categories ) THEN 'refund' ELSE resolved . kind_before_category END AS money_in_kind , resolved . original_amount_cents , resolved . piece_count , resolved . category_source , resolved . rule_id , resolved . rule_pattern , resolved . is_monthly , resolved . needs_review , resolved . review_reason , resolved . transfer_pair_id , resolved . transfer_partner_id , resolved . transfer_made_by , resolved . partner_txn_date , resolved . partner_account_name , resolved . partner_owner , resolved . place_id , resolved . place_name , resolved . place_source , resolved . omit_from_map , resolved . flight_id , resolved . bank_category , resolved . claude_category , resolved . claude_note , resolved . claude_knows_merchant , resolved . claude_clue , resolved . claude_saved_at , resolved . claude_how_decided , CASE WHEN resolved . category = 'transfer' THEN 'Transfer' WHEN resolved . category = 'uncategorized' THEN 'Uncategorized' ELSE COALESCE ( c . group_name , 'No group' ) END AS category_group , CASE WHEN resolved . category IN ( 'transfer' , 'uncategorized' ) THEN '[]' WHEN resolved . extras_from = 'row' THEN ( SELECT json_group_array ( e . category ORDER BY e . position , e . extra_id ) FROM extra_categories AS e WHERE e . transaction_id = resolved . transaction_id AND e . split_id IS NULL AND e . category <> resolved . category ) WHEN resolved . extras_from = 'piece' THEN ( SELECT json_group_array ( e . category ORDER BY e . position , e . extra_id ) FROM extra_categories AS e WHERE e . split_id = resolved . split_id AND e . category <> resolved . category ) WHEN resolved . extras_from = 'rule' THEN ( SELECT json_group_array ( re . category ORDER BY re . position , re . category ) FROM rule_extra_categories AS re WHERE re . rule_id = resolved . matching_rule_id AND re . category <> resolved . category ) ELSE '[]' END AS extra_categories , resolved . matching_rule_id , CASE WHEN resolved . category IN ( 'transfer' , 'uncategorized' ) THEN NULL WHEN resolved . extras_from IN ( 'row' , 'piece' ) THEN 'hand' WHEN resolved . extras_from = 'rule' AND EXISTS ( SELECT 1 FROM rule_extra_categories AS re WHERE re . rule_id = resolved . matching_rule_id AND re . category <> resolved . category ) THEN 'rule' END AS extras_source , resolved . kind_is_default , COALESCE ( resolved . chosen_for_people , ( SELECT since . set_id FROM everybody_since AS since WHERE since . first_transaction_id <= resolved . transaction_id ORDER BY since . first_transaction_id DESC LIMIT 1 ) ) AS for_people FROM resolved LEFT JOIN categories AS c ON c . name = resolved . category"
+ }
+}

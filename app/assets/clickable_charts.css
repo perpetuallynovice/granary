@@ -1,0 +1,20 @@
+/* A pointer cursor over the bars of a clickable chart.
+ *
+ * Dash loads every file in the assets folder by itself. The class name below
+ * is `theme.CLICKABLE_CHART_CLASS`; `frame.chart` puts it on the
+ * graph of a visual with a click hint. Plotly draws a transparent "drag layer" (`.nsewdrag`) over the
+ * plot area and sets the crosshair cursor on it, so that is the element this
+ * rule has to target. */
+.clickable-chart .js-plotly-plot .plotly .nsewdrag {
+  cursor: pointer;
+}
+
+/* A pointer cursor over a part of a chart that can be clicked, such as a Map bubble.
+ *
+ * The class name is `theme.POINTER_OVER_POINT_CLASS`. A script (`visuals.js`) puts it
+ * on the chart while the mouse is over such a part, and takes it away otherwise. `!important` is needed because
+ * Plotly sets its own cursor on the elements inside the chart, and an ordinary
+ * rule would lose to that. */
+.js-plotly-plot.pointer-over-point * {
+  cursor: pointer !important;
+}

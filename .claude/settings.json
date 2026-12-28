@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/finance.*)",
+      "Edit(./data/finance.*)",
+      "Read(./data/backups/**)",
+      "Edit(./data/backups/**)",
+      "Read(./data/bank-files/**)",
+      "Edit(./data/bank-files/**)",
+      "Read(./data/private-words.txt)",
+      "Edit(./data/private-words.txt)",
+      "Read(./data/**/*.db)",
+      "Edit(./data/**/*.db)",
+      "Read(./data/**/*.db-*)",
+      "Edit(./data/**/*.db-*)",
+      "Read(~/.granary/**)",
+      "Edit(~/.granary/**)",
+      "Bash(sqlite3 data/finance:*)",
+      "Bash(sqlite3 data/finance*)",
+      "Bash(git push)",
+      "Bash(git push:*)",
+      "Bash(*run_tests.py full*)",
+      "Bash(*run_tests.py quick*)"
+    ],
+    "ask": [
+      "Edit(./.specify/memory/constitution.md)",
+      "Bash(.venv/bin/python -m finance.backup --restore:*)"
+    ],
+    "allow": [
+      "Bash(.venv/bin/python -m pytest:*)",
+      "Bash(.venv/bin/pytest:*)",
+      "Bash(.venv/bin/python tools/run_tests.py:*)",
+      "Bash(.venv/bin/ruff check:*)",
+      "Bash(.venv/bin/ruff format:*)",
+      "Bash(.venv/bin/python tools/screenshots.py:*)",
+      "Bash(.venv/bin/python -m finance.sample_data:*)",
+      "Bash(.venv/bin/python -m finance.backup)"
+    ]
+  }
+}

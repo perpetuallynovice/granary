@@ -1,0 +1,34 @@
+# Pinned versions of every package the app uses directly.
+# Install with:  pip install -r requirements.txt  (inside the .venv)
+# Adding a package here requires a constitution amendment first.
+
+# Data
+pandas==3.1.0
+
+# Web app (Dash) and its add-ons
+dash==4.5.0
+dash-ag-grid==35.3.0
+dash-bootstrap-components==2.0.4
+dash-bootstrap-templates==3.0.1
+
+# Local MCP server the Claude app starts; mcp_server/ only
+mcp==2.3.0
+
+# Enable Banking wants every request signed with the application's private key,
+# which Python's standard library cannot do; finance/web.py only. PyJWT writes
+# the signed pass, and cryptography does the signing for it.
+PyJWT==2.15.1
+cryptography==50.0.2
+
+# Charts and map
+plotly==7.1.0
+geopy==2.5.0
+
+# Development tools: tests and formatting/linting
+pytest==9.2.0
+# Runs tests side by side, for tools/run_tests.py; execnet starts its workers
+pytest-xdist==3.9.0
+execnet==2.1.2
+ruff==0.17.3
+# Pictures of the app's pages, for checking the look; tools/screenshots.py only
+playwright==1.66.0

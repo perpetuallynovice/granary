@@ -1,0 +1,8 @@
+{
+  "name": "Granary",
+  "icons": [
+    { "src": "granary-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "background_color": "#eef0f1",
+  "theme_color": "#14402c"
+}

@@ -1,0 +1,37 @@
+# Project settings read by tools. Right now only Ruff (formatter + linter)
+# and pytest use it.
+
+[project]
+name = "granary-app"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.format]
+# Leave code samples inside Markdown docs (specs, quickstarts) as written.
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+# E/W: PEP 8 style   F: real errors (unused imports, undefined names)
+# I: import order    B: common bug patterns   UP: modern Python syntax
+# N: naming          D: docstrings (Google style, as the constitution asks)
+select = ["E", "W", "F", "I", "B", "UP", "N", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+# Lets tests do `from finance import ...` from the repository root.
+pythonpath = ["."]
+testpaths = ["tests"]
+# A marker is a label on a test. `tools/run_tests.py` uses these two to choose what to
+# run; plain `pytest` ignores them and runs everything.
+markers = [
+    "slow: drives Chrome or takes long; left out of the quick run",
+    "stopwatch: fails when something takes too long, so it must run alone",
+]
+# A misspelled marker is an error. Otherwise its test would quietly run at the wrong time.
+addopts = "--strict-markers"

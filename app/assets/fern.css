@@ -1,0 +1,2353 @@
+/* The "Fern" look.
+
+   Dash loads this file after the Bootstrap theme in `themes/`, so the rules
+   here win over the theme's. Taking this one file away brings the old look
+   back.
+
+   A "CSS variable" is a named value, written `--name: value` and read with
+   `var(--name)`. The colors below are the same ones `app/theme.py` names; a
+   test keeps the two lists equal. */
+
+/* ---------- Fonts, served by the app itself ---------- */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(/assets/fonts/figtree-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(/assets/fonts/figtree-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/fraunces-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/fraunces-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Colors and the Bootstrap settings they replace ---------- */
+
+:root,
+[data-bs-theme="light"] {
+  --fern-page: #eef0f1;
+  --fern-card: #ffffff;
+  --fern-text: #17241e;
+  --fern-quiet: #56635d;
+  --fern-line: #dfe4e2;
+  --fern-green: #1d7a50;
+  --fern-selected: #dcf0e4;
+  --fern-selected-text: #14583a;
+  /* The opened row on Transactions, as in the approved picture. */
+  --fern-opened: #f8faf9;
+  /* What Claude decided by itself, on Review. */
+  --fern-own: #f0f7f3;
+  --fern-highlight: #ffe39b;
+  --fern-waiting: #ffcf5c;
+  --fern-attention: #8a4f0f;
+  --fern-control: #6f7d76;
+  --fern-person-green: #7cc796;
+  --fern-person-pink: #f4b3c5;
+  --fern-person-indigo: #4f69d7;
+  --fern-person-lilac: #ca99ef;
+  --fern-person-lime: #b7eb7d;
+  --fern-person-coral: #e8777a;
+  --fern-person-aqua: #73dfdf;
+  --fern-person-grey: #323232;
+  --fern-person-moved_out: #323232;
+  --fern-person-shared: #8fa3b8;
+
+  --fern-heading-font: Fraunces, Georgia, serif;
+  --fern-top-bar-height: 85px;
+  --fern-side-width: 72px;
+  --fern-side-open-width: 236px;
+
+  --bs-body-bg: var(--fern-page);
+  --bs-body-bg-rgb: 238, 240, 241;
+  --bs-body-color: var(--fern-text);
+  --bs-body-color-rgb: 23, 36, 30;
+  --bs-emphasis-color: var(--fern-text);
+  --bs-emphasis-color-rgb: 23, 36, 30;
+  --bs-secondary-color: var(--fern-quiet);
+  --bs-tertiary-color: var(--fern-quiet);
+  --bs-heading-color: var(--fern-text);
+  --bs-code-color: var(--fern-selected-text);
+  --bs-border-color: var(--fern-line);
+  --bs-font-sans-serif: Figtree, system-ui, sans-serif;
+  --bs-body-font-family: Figtree, system-ui, sans-serif;
+  --bs-body-font-weight: 400;
+  --bs-primary: var(--fern-green);
+  --bs-primary-rgb: 29, 122, 80;
+  --bs-success-rgb: 29, 122, 80;
+  --bs-danger: var(--fern-attention);
+  --bs-danger-rgb: 138, 79, 15;
+  --bs-link-color: var(--fern-selected-text);
+  --bs-link-color-rgb: 20, 88, 58;
+  --bs-link-hover-color: var(--fern-green);
+  --bs-link-hover-color-rgb: 29, 122, 80;
+  --bs-focus-ring-color: rgba(29, 122, 80, 0.3);
+  --bs-border-radius: 10px;
+  --bs-border-radius-sm: 8px;
+  --bs-border-radius-lg: 14px;
+  --bs-form-valid-color: var(--fern-green);
+  --bs-form-invalid-color: var(--fern-attention);
+  --bs-form-invalid-border-color: var(--fern-attention);
+
+  /* Dash's own inputs, date pickers and drop-downs read these. */
+  --Dash-Fill-Interactive-Strong: var(--fern-green);
+  --Dash-Fill-Interactive-Weak: var(--fern-selected);
+  --Dash-Text-Weak: var(--fern-quiet);
+  --Dash-Text-Disabled: var(--fern-quiet);
+  --Dash-Stroke-Weak: var(--fern-line);
+  --Dash-Fill-Disabled: var(--fern-line);
+  --Dash-Fill-Primary-Hover: var(--fern-page);
+  --Dash-Fill-Primary-Active: var(--fern-selected);
+  --Dash-Stroke-Strong: var(--fern-line);
+  --Dash-Text-Primary: var(--fern-text);
+  --Dash-Text-Strong: var(--fern-text);
+}
+
+/* Digits that stand on one line and are all the same width, so columns of
+   amounts line up. */
+html,
+body,
+input,
+select,
+button,
+textarea,
+table {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body {
+  background: var(--fern-page);
+  color: var(--fern-text);
+  font-family: Figtree, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6,
+.modal-title {
+  font-family: var(--fern-heading-font);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  /* The design boards do not use the font's large-size letter shapes. */
+  font-optical-sizing: none;
+}
+
+h1 { font-size: 38px; letter-spacing: -0.02em; }
+h4, .h4 { font-size: 25px; }
+h5 { font-size: 20px; }
+
+/* Commands and addresses are Figtree too; green marks them as such. */
+code { font-family: Figtree, system-ui, sans-serif; font-weight: 600; }
+
+/* `hidden` means hidden, even beside a Bootstrap class such as `d-flex`. */
+[hidden] { display: none !important; }
+
+/* ---------- Buttons ---------- */
+
+.btn { font-weight: 600; border-radius: var(--bs-border-radius); }
+
+.btn-primary,
+.btn-success {
+  --bs-btn-color: var(--fern-card);
+  --bs-btn-bg: var(--fern-green);
+  --bs-btn-border-color: var(--fern-green);
+  --bs-btn-hover-color: var(--fern-card);
+  --bs-btn-hover-bg: var(--fern-selected-text);
+  --bs-btn-hover-border-color: var(--fern-selected-text);
+  --bs-btn-active-color: var(--fern-card);
+  --bs-btn-active-bg: var(--fern-selected-text);
+  --bs-btn-active-border-color: var(--fern-selected-text);
+  --bs-btn-disabled-color: var(--fern-card);
+  --bs-btn-disabled-bg: var(--fern-green);
+  --bs-btn-disabled-border-color: var(--fern-green);
+}
+
+.btn-secondary,
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--fern-text);
+  --bs-btn-bg: var(--fern-card);
+  --bs-btn-border-color: var(--fern-line);
+  --bs-btn-hover-color: var(--fern-selected-text);
+  --bs-btn-hover-bg: var(--fern-selected);
+  --bs-btn-hover-border-color: var(--fern-selected);
+  --bs-btn-active-color: var(--fern-selected-text);
+  --bs-btn-active-bg: var(--fern-selected);
+  --bs-btn-active-border-color: var(--fern-selected);
+  --bs-btn-disabled-color: var(--fern-quiet);
+  --bs-btn-disabled-bg: var(--fern-card);
+  --bs-btn-disabled-border-color: var(--fern-line);
+}
+
+.btn-danger,
+.btn-outline-danger {
+  --bs-btn-color: var(--fern-card);
+  --bs-btn-bg: var(--fern-attention);
+  --bs-btn-border-color: var(--fern-attention);
+  --bs-btn-hover-color: var(--fern-card);
+  --bs-btn-hover-bg: var(--fern-text);
+  --bs-btn-hover-border-color: var(--fern-text);
+  --bs-btn-active-color: var(--fern-card);
+  --bs-btn-active-bg: var(--fern-text);
+  --bs-btn-active-border-color: var(--fern-text);
+  --bs-btn-disabled-color: var(--fern-card);
+  --bs-btn-disabled-bg: var(--fern-attention);
+  --bs-btn-disabled-border-color: var(--fern-attention);
+}
+
+/* The theme also sets these edge colors directly, past the settings above. */
+.btn-primary,
+.btn-success,
+.btn-danger { border-color: var(--bs-btn-border-color); }
+
+.btn-link {
+  --bs-btn-color: var(--fern-selected-text);
+  --bs-btn-hover-color: var(--fern-green);
+}
+
+/* A clickable cell in a list (`ACTION_CELL_CLASS` in theme.py) is green. The theme turns
+   it blue under the mouse and after a click, so this gives it its green back. The theme's
+   rule says `!important`, so this one has to say it too. */
+.link-primary:hover,
+.link-primary:focus {
+  color: var(--fern-green) !important;
+  text-decoration-color: var(--fern-green) !important;
+}
+
+/* ---------- Boxes to type or choose in ---------- */
+
+.form-control,
+.form-select,
+.input-group-text {
+  border-color: var(--fern-line);
+  border-radius: var(--bs-border-radius);
+  color: var(--fern-text);
+}
+
+.input-group-text { background: var(--fern-page); }
+
+/* Boxes are white; without this they take the page's grey. */
+.form-control,
+.form-select,
+.form-check-input { background-color: var(--fern-card); }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--fern-green);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+/* A choice that is not selected still needs an edge you can see. */
+.form-check-input { border: 1.5px solid var(--fern-control); }
+
+/* A switch that is off: its knob is a small drawing, colored like the edge. */
+.form-switch .form-check-input:not(:checked) {
+  --bs-form-switch-bg: url(/assets/icons/switch-off.svg);
+}
+
+.form-check-input:checked {
+  background-color: var(--fern-green);
+  border-color: var(--fern-green);
+}
+
+.form-check-input:focus {
+  border-color: var(--fern-green);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+/* ---------- Messages, tables, windows ---------- */
+
+.alert { border: none; border-radius: 14px; color: var(--fern-text); }
+.alert .alert-link, .alert a { color: var(--fern-selected-text); }
+.alert-success { background: var(--fern-selected); }
+.alert-info { background: var(--fern-page); }
+.alert-warning { background: #fff6dc; }
+.alert-danger { background: #f7ead6; color: var(--fern-attention); }
+
+.text-danger { color: var(--fern-attention) !important; }
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--fern-text);
+  --bs-table-border-color: var(--fern-line);
+}
+.table th { font-weight: 600; color: var(--fern-quiet); }
+
+.modal-content { border: none; border-radius: 28px; }
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--fern-selected);
+  --bs-dropdown-link-active-color: var(--fern-selected-text);
+}
+
+/* AG Grid (the tables) reads its colors and font from these variables. */
+.ag-theme-quartz,
+.ag-theme-quartz .ag-root-wrapper,
+.ag-theme-quartz .ag-popup {
+  --ag-font-family: Figtree, system-ui, sans-serif !important;
+  --ag-header-font-family: Figtree, system-ui, sans-serif !important;
+  --ag-cell-font-family: Figtree, system-ui, sans-serif !important;
+  --ag-accent-color: var(--fern-green) !important;
+  --ag-checkbox-unchecked-border-color: var(--fern-control) !important;
+  --ag-foreground-color: var(--fern-text) !important;
+  --ag-header-text-color: var(--fern-quiet) !important;
+  --ag-header-background-color: var(--fern-card) !important;
+  --ag-background-color: var(--fern-card) !important;
+  --ag-border-color: var(--fern-line) !important;
+  --ag-selected-row-background-color: var(--fern-selected) !important;
+  --ag-row-hover-color: #f3f7f5 !important;
+  --ag-wrapper-border-radius: 14px !important;
+}
+
+/* Tables whose columns all fit the width (Transfers, Items, flights): less space
+   around the words, and smaller words, so up to thirteen columns have room. */
+.ag-theme-quartz.fern-grid-fitted { --ag-cell-horizontal-padding: 6px !important; font-size: 13px; }
+.fern-grid-fitted .ag-cell,
+.fern-grid-fitted .ag-header-cell-text { font-size: 13px; line-height: 18px; overflow-wrap: break-word; }
+.fern-grid-fitted .ag-cell.fern-cell-one-line,
+.fern-grid-fitted .ag-cell.fern-cell-one-line * { white-space: nowrap !important; }
+/* A cell holding one line in a taller row keeps its words in the middle. */
+.fern-grid-fitted .ag-cell { display: flex; align-items: center; }
+.fern-grid-fitted .ag-cell > * { flex: 1; min-width: 0; }
+
+/* ---------- The top bar ---------- */
+
+.fern-top-bar {
+  background: var(--fern-card);
+  border-bottom: 1px solid var(--fern-line);
+  min-height: var(--fern-top-bar-height);
+  padding: 10px 32px;
+}
+/* The bar's own padding is the only side margin. */
+.fern-top-bar > .container-fluid { padding-left: 0; padding-right: 0; }
+/* The app's name: the whole logo, or on a narrow window only its first letter.
+   `display: none` hides a picture from screen readers too. */
+.fern-top-bar .navbar-brand { flex: none; margin-right: 40px; padding: 0; }
+.fern-logo { display: block; width: auto; height: 64px; }
+.fern-initial { display: none; width: auto; height: 54px; }
+.fern-top-bar .navbar-nav { gap: 6px; }
+.fern-top-bar .fern-tab .nav-link {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  color: var(--fern-quiet);
+  font-size: 16.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fern-top-bar .fern-tab .nav-link:hover { color: var(--fern-selected-text); }
+.fern-top-bar .fern-tab-current .nav-link,
+.fern-top-bar .fern-tab-current .nav-link:hover {
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+/* The menu button's three lines. The theme draws them white, for a dark bar. */
+.fern-top-bar .navbar-toggler-icon {
+  background: var(--fern-quiet);
+  -webkit-mask: url(/assets/icons/all.svg) center / contain no-repeat;
+  mask: url(/assets/icons/all.svg) center / contain no-repeat;
+}
+/* The right end: "Synced ..." and the gear that opens Settings. */
+.fern-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.fern-gear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--fern-quiet);
+}
+.fern-gear:hover { color: var(--fern-selected-text); }
+.fern-gear-current { background: var(--fern-selected); color: var(--fern-selected-text); }
+.fern-synced {
+  color: var(--fern-quiet);
+  font-size: 15.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- The side bar ----------
+
+   The holder keeps 72 px of room beside the page. The bar inside it grows to
+   236 px when the cursor is on it, or when the keyboard is in it, and then
+   lies OVER the page: the holder stays 72 px wide, so nothing shifts.
+   `position: sticky` keeps it in view while the page scrolls. */
+
+.fern-shell { display: flex; align-items: stretch; width: 100%; }
+
+.fern-side-holder {
+  flex: 0 0 var(--fern-side-width);
+  /* Without this, a flex item grows with its content and the page moves. */
+  min-width: 0;
+  position: relative;
+  /* White with an edge for the whole length of the page, not one window. */
+  background: var(--fern-card);
+  border-right: 1px solid var(--fern-line);
+}
+.fern-side-holder:empty { display: none; }
+
+.fern-side-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* over the pinned filter bar, under in-page windows */
+  box-sizing: border-box;
+  width: var(--fern-side-width);
+  /* A window less the top bar, so a short page does not scroll. */
+  height: calc(100vh - var(--fern-top-bar-height));
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 12px;
+  background: var(--fern-card);
+  border-right: 1px solid var(--fern-line);
+}
+
+.fern-side-entry {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--fern-quiet);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fern-side-entry:hover { color: var(--fern-selected-text); }
+.fern-side-entry-current {
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+
+/* The icon is a drawing used as a stencil (a "mask"), so it takes the text's
+   color. */
+.fern-side-icon {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+/* Closed: the words and counts are invisible but still there, so a screen
+   reader reads them. */
+.fern-side-label,
+.fern-side-count { opacity: 0; }
+
+.fern-side-count {
+  margin-left: auto;
+  min-width: 26px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--fern-waiting);
+  color: var(--fern-text);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.fern-side-dot {
+  position: absolute;
+  top: 8px;
+  left: 30px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--fern-card);
+  border-radius: 50%;
+  box-sizing: content-box;
+  background: #f2a900;
+}
+
+.fern-side-bar:has(:focus-visible) {
+  width: var(--fern-side-open-width);
+  box-shadow: 12px 0 32px rgba(23, 36, 30, 0.14);
+}
+.fern-side-bar:has(:focus-visible) .fern-side-label,
+.fern-side-bar:has(:focus-visible) .fern-side-count { opacity: 1; }
+.fern-side-bar:has(:focus-visible) .fern-side-dot { display: none; }
+
+/* Only where there is a cursor: on a touch screen a tap goes to the page. */
+@media (hover: hover) {
+  .fern-side-bar { transition: width 160ms ease-out; }
+  .fern-side-bar:hover {
+    width: var(--fern-side-open-width);
+    box-shadow: 12px 0 32px rgba(23, 36, 30, 0.14);
+  }
+  .fern-side-bar:hover .fern-side-label,
+  .fern-side-bar:hover .fern-side-count { opacity: 1; }
+  .fern-side-bar:hover .fern-side-dot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fern-side-bar { transition: none; }
+}
+
+/* ---------- The page: a centered column with wide margins ---------- */
+
+.fern-main {
+  flex: 1;
+  min-width: 0;
+  padding: 36px 5% 56px;
+}
+.fern-main > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+.fern-filter-bar {
+  background: var(--fern-card);
+  border-radius: 20px;
+  padding: 14px 20px;
+}
+/* Pinned a little below the window's top, with the page color behind the gap. */
+@media (min-width: 768px) {
+  .fern-filter-bar { box-shadow: 0 0 0 8px var(--fern-page); top: 8px; }
+}
+
+.fern-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 24px;
+}
+.fern-page-heading h1 { margin: 0; }
+
+.fern-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--fern-card);
+}
+.fern-switch-choice {
+  padding: 8px 18px;
+  border-radius: 11px;
+  color: var(--fern-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.fern-switch-choice-current {
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+
+.fern-card {
+  background: var(--fern-card);
+  border-radius: 28px;
+  padding: clamp(20px, 3.1vw, 44px) clamp(18px, 3.9vw, 56px);
+  margin-bottom: 24px;
+}
+.fern-card > :first-child { margin-top: 0 !important; }
+.fern-card > :last-child { margin-bottom: 0 !important; }
+.fern-card:empty { display: none; }
+/* The linked-accounts card holds an empty box until something is linked. */
+.fern-card:has(> :only-child > :only-child:empty) { display: none; }
+/* A section's own box is often first in a card: drop its heading's gap too. */
+.fern-card > :first-child > :first-child,
+.fern-card > :first-child > :first-child > :first-child { margin-top: 0 !important; }
+
+/* Chart cards (Bootstrap's `card`) take the same shape. */
+.card {
+  --bs-card-bg: var(--fern-card);
+  --bs-card-border-radius: 28px;
+  --bs-card-inner-border-radius: 28px;
+  --bs-card-spacer-x: clamp(18px, 3.9vw, 56px);
+  --bs-card-cap-padding-x: clamp(18px, 3.9vw, 56px);
+  --bs-card-spacer-y: 20px;
+  border-radius: 28px;
+}
+.card > .card-header { padding-top: clamp(20px, 3vw, 44px); }
+.card .card-body {
+  padding: 8px 20px clamp(20px, 3vw, 44px);
+}
+
+/* Chart titles and the Overview's totals use the heading font (the `!important`
+   beats Bootstrap's own size and weight classes on the title button). */
+.card > .card-header .btn,
+div.fw-semibold.fs-6 {
+  font-family: var(--fern-heading-font);
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  font-optical-sizing: none;
+}
+/* The "Show all" button of a zoomed chart sits in the heading too, but is a
+   small ordinary button, not a second title. */
+.card > .card-header .btn.fern-show-all {
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* A bordered box inside a white card (the Accounts forms) keeps its words away
+   from its rounded edge. */
+.fern-card .card > .card-body { padding: 24px 28px; }
+.fern-card .card > .card-body > :first-child { margin-top: 0 !important; }
+
+/* The CSV drop box. */
+.fern-drop-area {
+  border: 2px dashed var(--fern-line);
+  border-radius: 16px;
+  cursor: pointer;
+  color: var(--fern-quiet);
+}
+
+/* Narrower windows: the four tabs and "Synced" share less room. */
+@media (max-width: 1050px) {
+  .fern-top-bar .navbar-brand { margin-right: 12px; }
+  .fern-logo { display: none; }
+  .fern-initial { display: block; }
+  .fern-top-bar .navbar-nav { gap: 2px; }
+  .fern-top-bar .fern-tab .nav-link { padding: 0 10px; font-size: 15px; }
+  .fern-synced { font-size: 14px; }
+
+  /* Form fields in a row keep a readable width and wrap onto a new line. */
+  .fern-card .row { row-gap: 14px; }
+  .fern-card .row > .col { min-width: 180px; }
+  .fern-card .row > [class*="col-md-"] { min-width: 250px; }
+}
+@media (max-width: 1050px) {
+  .fern-bar-end { gap: 4px; }
+}
+@media (max-width: 880px) {
+  .fern-top-bar { padding: 10px 8px; }
+}
+/* The tabs are behind the menu button here. Opened, they go under the first line,
+   so the gear keeps its place at the right end. */
+@media (max-width: 767.98px) {
+  .fern-top-bar .navbar-collapse { order: 1; }
+}
+
+/* Dash's date box must shrink with its column, or its arrow hangs outside. */
+.dash-datepicker,
+.dash-datepicker-input-wrapper { max-width: 100%; box-sizing: border-box; }
+.dash-datepicker-input { min-width: 0; width: 100%; }
+@media (max-width: 1050px) {
+  .dash-datepicker-input-wrapper { padding-left: 4px; padding-right: 4px; }
+  .dash-datepicker-input { font-size: 14px; }
+}
+
+/* Phone width: long commands wrap, and a wide table scrolls inside its card
+   instead of widening the page. */
+code { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .fern-card .table { display: block; overflow-x: auto; }
+}
+
+/* ---------- Data Management ---------- */
+
+/* The top of Sync & upload: the headline with the last sync beside it. */
+.fern-headline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.fern-headline {
+  margin: 0;
+  font-family: var(--fern-heading-font);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+/* The yellow box: one line and at most one button per problem. */
+.fern-needs-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: #fff6dc;
+  font-size: 17px;
+}
+.fern-needs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.fern-needs-row > span { flex: 1; min-width: 240px; }
+.fern-needs-row .btn {
+  background: var(--fern-card);
+  border: 1px solid var(--fern-line);
+  color: var(--fern-text);
+}
+
+/* A folded block: the browser's own, with a chevron after the words. */
+.fern-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--fern-quiet);
+  font-weight: 600;
+}
+.fern-fold > summary::-webkit-details-marker { display: none; }
+.fern-fold > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.fern-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.fern-fold > summary .fern-when-open { display: none; }
+.fern-fold[open] > summary .fern-when-open { display: inline; }
+.fern-fold[open] > summary .fern-when-folded { display: none; }
+.fern-headline-row ~ .fern-fold { margin-top: 28px; }
+.fern-headline-row ~ .fern-fold[open] > summary { margin-bottom: 14px; }
+
+/* One account: dot, name, and a few words at the right. */
+.fern-account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--fern-line);
+}
+.fern-account-name { font-weight: 600; }
+.fern-account-words {
+  margin-left: auto;
+  color: var(--fern-quiet);
+  text-align: right;
+}
+.fern-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.fern-dot-ok { background: var(--fern-green); }
+.fern-dot-needs-you { background: #f2a900; }
+.fern-dot-waiting { background: #c3ccc8; }
+
+/* "Upload a CSV": the account beside the drop area. */
+.fern-upload-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.fern-upload-row .fern-drop-area {
+  margin: 0 !important;
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .fern-upload-row { grid-template-columns: 1fr; }
+}
+
+/* Accounts: one line per account, grouped by owner. */
+.fern-owner-heading { display: flex; align-items: center; gap: 0.75rem; }
+.fern-owner-dot { width: 18px; height: 18px; border-radius: 50%; }
+.fern-owner-dot-green { background: var(--fern-person-green); }
+.fern-owner-dot-pink { background: var(--fern-person-pink); }
+.fern-owner-dot-indigo { background: var(--fern-person-indigo); }
+.fern-owner-dot-lilac { background: var(--fern-person-lilac); }
+.fern-owner-dot-lime { background: var(--fern-person-lime); }
+.fern-owner-dot-coral { background: var(--fern-person-coral); }
+.fern-owner-dot-aqua { background: var(--fern-person-aqua); }
+.fern-owner-dot-grey { background: var(--fern-person-grey); }
+.fern-owner-dot-moved_out { background: var(--fern-person-moved_out); }
+.fern-owner-dot-shared { background: var(--fern-person-shared); }
+
+.fern-account-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem 8rem 9rem 1.5rem;
+  line-height: 1.5;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--fern-line);
+  color: var(--fern-text);
+  text-decoration: none;
+}
+/* With one person there is no name above the first account, so it needs no line. */
+.fern-card > .fern-account-line:first-child { border-top: none; padding-top: 0; }
+.fern-account-line:hover { color: var(--fern-selected-text); }
+.fern-account-type, .fern-account-mark {
+  color: var(--fern-quiet);
+  font-size: 0.95rem;
+}
+.fern-account-amount { text-align: right; font-weight: 600; }
+.fern-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+.fern-account-line-open .fern-chevron { transform: rotate(225deg); }
+
+.fern-account-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  background: var(--fern-page);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.fern-account-panel h3 { font-size: 1.1rem; font-weight: 600; }
+.fern-account-panel h4 { font-size: 1rem; font-weight: 600; margin-top: 1rem; }
+@media (max-width: 1000px) {
+  .fern-account-panel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
+.fern-month-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--fern-line);
+}
+.fern-month-row .fern-account-mark { margin-left: auto; }
+.fern-month-row .fern-account-amount { min-width: 8rem; }
+.fern-more-months summary {
+  color: var(--fern-selected-text);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+/* A loaded Schwab file: its name (which may be long), its first day, its field. */
+.fern-file-entry { padding: 0.75rem 0; border-top: 1px solid var(--fern-line); }
+.fern-file-name { overflow-wrap: anywhere; font-weight: 500; }
+.fern-file-day { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+/* As wide as a date, not as wide as the whole line. */
+.fern-file-day .fern-typed-date { width: 14rem; }
+.fern-file-list { margin-top: 1.5rem; }
+
+.fern-button-summary { list-style: none; margin-bottom: 0.75rem; }
+.fern-button-summary::-webkit-details-marker { display: none; }
+/* A page's "Add ..." button sits beside its title; opened, its form takes a
+   whole line of its own. */
+.fern-add-fold[open] { flex-basis: 100%; }
+.fern-add-fold > summary { float: right; }
+.fern-add-fold[open] > :not(summary) { clear: both; }
+.fern-switch-row { display: flex; margin-bottom: 1.25rem; }
+
+/* Connections: one folded card per service. */
+.fern-connection > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+}
+.fern-connection > summary::-webkit-details-marker { display: none; }
+.fern-connection > summary h3 { font-size: 1.2rem; margin: 0; }
+/* The dot stands left of both lines, with the name indented past it. */
+.fern-connection > summary > div { position: relative; padding-left: 1.75rem; }
+.fern-connection > summary .fern-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+}
+.fern-connection[open] > summary {
+  border-bottom: 1px solid var(--fern-line);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+.fern-connection[open] > summary .fern-chevron { transform: rotate(225deg); }
+.fern-connection h4 { font-size: 1rem; font-weight: 600; margin-top: 1rem; }
+
+/* Categories: a row per group, a chip per category. */
+.fern-group-row {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--fern-line);
+}
+.fern-group-row:first-child { border-top: none; }
+.fern-group-row:last-child { border-bottom: 1px solid var(--fern-line); }
+.fern-group-row h2 { font-size: 1.05rem; margin: 0; }
+.fern-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fern-chip {
+  background: var(--fern-page);
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  color: var(--fern-text);
+  text-decoration: none;
+}
+.fern-chip:hover, .fern-chip-open {
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+.fern-account-panel.fern-category-panel { display: block; max-width: 34rem; }
+.fern-panel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.btn.fern-panel-link { padding: 0; font-weight: 500; }
+.fern-panel-form { margin-top: 1rem; }
+.fern-panel-buttons { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+/* "+1" after a category that has extra categories. */
+.fern-extras-count {
+  margin-left: 0.35rem;
+  color: var(--fern-quiet);
+  font-size: 0.8em;
+}
+.fern-rule-review { align-self: flex-start; display: flex; align-items: center; height: 50px; }
+.fern-extras-fold { margin-top: 0.35rem; }
+/* As tall as the Category box above it. */
+.fern-extras-fold .dash-dropdown { min-height: 45px; }
+/* No "Select all" in a list of extras: every category at once is never meant. */
+.fern-extras-fold .dash-dropdown-actions, .fern-extras-box .dash-dropdown-actions { display: none; }
+.fern-extras-fold > summary { font-size: 0.875rem; list-style: none; cursor: pointer; }
+.fern-extras-fold > summary::-webkit-details-marker { display: none; }
+.fern-extras-fold > summary:hover { text-decoration: underline; }
+.fern-window-buttons { justify-content: flex-start; gap: 0.5rem; }
+/* "Use the rule's again" sits at the far right. */
+.fern-window-buttons .btn-link:last-child { margin-left: auto; }
+
+/* The dot and words under a service's name, side by side. */
+.fern-connection > summary h3 + div { display: flex; align-items: center; }
+
+/* Larger page buttons, quieter field labels. */
+.fern-page-heading .btn { padding: 0.75rem 1.2rem; }
+.fern-card .form-label { font-weight: 600; color: var(--fern-quiet); }
+.fern-card .form-select { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.fern-owner-heading { font-size: 1.5rem; }
+.fern-account-line .fern-chevron { margin-top: -0.3rem; }
+.fern-account-line-open .fern-chevron { margin-top: 0.2rem; }
+.fern-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.fern-panel-heading h3 { margin: 0; }
+
+/* Small alignments from the look check. */
+.fern-needs-box .btn { padding: 0.65rem 1.1rem; }
+.fern-account-line .fern-chevron,
+.fern-connection > summary .fern-chevron { color: var(--fern-quiet); }
+.fern-account-line .fern-chevron { margin-left: 0.6rem; }
+.fern-connection > summary .fern-dot { transform: translateY(-50%); margin: 0; }
+.fern-panel-heading .fern-button-summary { margin-bottom: 0; }
+.fern-connection td { vertical-align: middle; }
+.fern-connection td .btn-link { padding-top: 0; padding-bottom: 0; }
+.fern-account-panel .form-check-label {
+  color: var(--fern-text);
+  font-weight: 400;
+  font-size: 1rem;
+}
+.fern-account-panel .form-check-input { width: 1.25rem; height: 1.25rem; }
+/* A long word in a Rules cell may break instead of being cut off. */
+#rules-grid .ag-cell { line-height: 1.5; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+/* Spacing from the last look check. */
+.fern-account-panel .form-check { display: flex; align-items: center; gap: 0.8rem; }
+.fern-account-panel .form-check-input { margin-top: 0; }
+.fern-account-panel .form-check-label { margin-bottom: 0; }
+.fern-panel-heading { margin-bottom: 0.65rem; }
+
+/* ---------- Settings ---------- */
+
+/* The choice takes the free width; Save goes under it when there is no room. */
+.fern-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.fern-setting-choice { flex: 1 1 280px; min-width: 0; max-width: 560px; }
+.fern-setting-message > .alert { margin: 20px 0 0; }
+.fern-setting-row > .fern-typed-date { width: 14rem; }
+.fern-setting-row > .fern-typed-date > input { min-height: 46px; }
+.fern-setting-note { margin: 16px 0 0; color: var(--fern-quiet); }
+.fern-setting-note:empty { display: none; }
+/* Dash's own choice box, made as tall and round as the app's other boxes. */
+.fern-setting-choice .dash-dropdown {
+  min-height: 46px;
+  border-radius: 10px;
+  border-color: var(--fern-line);
+}
+.fern-setting-row > .btn { min-height: 46px; padding-left: 1.2rem; padding-right: 1.2rem; }
+/* The same sizes as the cards and the yellow box of Sync & upload. */
+.fern-card:has(> .fern-setting-row) > h2 { font-size: 25px; }
+.fern-setting-message > .alert { font-size: 17px; }
+.fern-setting-message > .alert p { font-size: inherit; font-weight: 400; }
+
+/* Colors to choose from. Underneath are radio buttons: Tab goes to the row, the arrow
+   keys change the choice. The ring stands around the chosen one. */
+.fern-choice-title { font-size: 14px; }
+.fern-color-choice > div { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+/* Written with the card, so that it wins over a form that lines up its parts in a row. */
+.fern-card .fern-color-choice .form-check { display: block; width: 92px; margin: 0; padding: 0; }
+.fern-card .fern-color-choice .form-check-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px 0;
+  color: var(--fern-text);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+.fern-color-dot { width: 38px; height: 38px; margin-bottom: 9px; border-radius: 50%; }
+.fern-color-user { max-width: 100%; color: var(--fern-quiet); font-size: 0.85rem; overflow-wrap: anywhere; }
+.fern-color-choice input:checked + label .fern-color-dot {
+  box-shadow: 0 0 0 3px var(--fern-card), 0 0 0 6px var(--fern-selected-text);
+}
+.fern-color-choice input:focus-visible + label .fern-color-dot {
+  outline: 3px solid var(--fern-green);
+  outline-offset: 8px;
+}
+.fern-color-note { margin-top: 14px; padding: 8px 14px; border-radius: 10px; background: var(--fern-selected); color: var(--fern-selected-text); }
+.fern-color-note:empty { display: none; }
+
+/* The People card on Settings. */
+#people-card > h2 { font-size: 25px; }
+.fern-person-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--fern-line);
+}
+.fern-person-line .fern-owner-dot { flex: none; width: 22px; height: 22px; }
+.fern-person-name { flex: 1 1 200px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.fern-person-name > span { margin-left: 14px; color: var(--fern-quiet); font-weight: 400; }
+.fern-person-buttons { display: flex; gap: 14px; }
+.fern-person-form { margin: 14px 0; padding: 22px 26px; border-radius: 20px; background: var(--fern-opened); }
+.fern-person-form h3 { margin: 0 0 12px; font-family: inherit; font-size: 1rem; font-weight: 600; }
+.fern-person-form .form-control { max-width: 260px; margin-bottom: 14px; }
+.fern-person-form .form-label { color: var(--fern-text); }
+.fern-person-leaving { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--fern-line); color: var(--fern-quiet); }
+.fern-person-leaving p { margin-bottom: 10px; }
+.fern-person-question { margin-top: 14px; padding: 14px; border: 1px solid var(--fern-line); border-radius: 10px; background: var(--fern-card); color: var(--fern-text); }
+.btn.fern-quiet-text-button { padding: 0; color: var(--fern-quiet); font-weight: 600; text-decoration: underline; }
+.btn.fern-quiet-text-button:hover { color: var(--fern-text); }
+.fern-quiet-page-link { color: var(--fern-quiet); font-weight: 600; text-decoration: underline; }
+.fern-quiet-page-link:hover { color: var(--fern-text); }
+
+/* A tick box per person, for accounts, stays and flights. */
+.fern-people-boxes .form-check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+.fern-people-boxes .form-check-input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0; }
+.fern-people-boxes .form-check .form-check-label { margin: 0; color: var(--fern-text); font-size: 1rem; font-weight: 400; overflow-wrap: anywhere; }
+/* The boxes make the row of a form higher. The button stays beside the first line: below
+   the height of a label. */
+.row:has(.fern-people-boxes) > .align-self-end:has(#stay-add, #flight-add) { align-self: flex-start !important; margin-top: calc(28px + var(--bs-gutter-y)); }
+.fern-people-row { margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.fern-people-row .fern-people-boxes { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.fern-people-row .form-check { margin: 0; }
+
+/* ---------- Duplicates ---------- */
+
+/* The page uses no dates or person, so the date bar is out of place. In Review
+   Mode the side bar goes too: "Back to list" leads back. `:has()` picks an
+   element by what is inside it. */
+.fern-shell:has(.fern-duplicates, .fern-review) .fern-filter-bar { display: none; }
+.fern-shell:has(.fern-duplicates-review, .fern-review-cards) .fern-side-holder { display: none; }
+
+.fern-dup-quiet { color: var(--fern-quiet); font-size: 18px; margin-bottom: 6px; }
+.fern-duplicates p.fern-dup-quiet { margin-bottom: 28px; }
+.fern-duplicates .fern-page-heading { margin-bottom: 16px; }
+.fern-duplicates .fern-page-heading h1 { margin-bottom: 4px; }
+.fern-duplicates .fern-page-heading p.fern-dup-quiet { margin: 0; }
+.fern-dup-icon {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.fern-dup-review-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 64px;
+  gap: 14px;
+  padding: 0 32px;
+  border-radius: 18px;
+}
+
+/* The list. */
+.fern-card:has(> .fern-dup-table) { padding: 8px 12px; }
+.fern-dup-table { width: 100%; border-collapse: collapse; }
+.fern-dup-table th,
+.fern-dup-table td {
+  padding: 0 24px;
+  height: 72px;
+  border-bottom: 1px solid var(--fern-line);
+  vertical-align: middle;
+}
+.fern-dup-table th {
+  height: 50px;
+  color: var(--fern-quiet);
+  font-size: 14px;
+  font-weight: 500;
+}
+.fern-dup-table tr:last-child td { border-bottom: 0; }
+.fern-dup-table td { font-size: 17px; white-space: nowrap; }
+/* Only the shop's name may wrap: the bank's text can be very long. */
+.fern-dup-table td:first-child { white-space: normal; overflow-wrap: anywhere; font-weight: 500; }
+.fern-dup-table td .btn { padding: 0; }
+.fern-dup-table .fern-dup-number { text-align: right; }
+.fern-dup-table td.fern-dup-number { font-weight: 600; }
+.fern-dup-table .fern-dup-score { font-weight: 600; }
+/* A link stretched over its whole row. The `transform` makes the row the box the
+   stretched layer measures itself against, in every browser. */
+.fern-dup-table tbody tr { transform: translate(0); }
+.fern-dup-row-link { color: var(--fern-text); font-weight: 500; text-decoration: none; }
+.fern-dup-row-link::after { content: ""; position: absolute; inset: 0; }
+.fern-dup-table tbody tr:has(.fern-dup-row-link):hover { background: var(--fern-page); }
+.fern-dup-mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--fern-waiting);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.fern-dup-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  color: var(--fern-quiet);
+}
+/* Narrower windows: less room between columns, so the decided list still fits. */
+@media (max-width: 1050px) {
+  .fern-dup-table th, .fern-dup-table td { padding: 0 12px; }
+}
+/* Phone width: each pair becomes a small block instead of a row of columns, so
+   nothing scrolls sideways. The headings are hidden from view (a screen reader
+   still has them) and `data-label` names the dates and the score. */
+@media (max-width: 600px) {
+  .fern-dup-table, .fern-dup-table tbody { display: block; }
+  .fern-dup-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fern-dup-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 14px 6px;
+    border-bottom: 1px solid var(--fern-line);
+  }
+  .fern-dup-table tbody tr:last-child { border-bottom: 0; }
+  .fern-dup-table tbody td { height: auto; padding: 0; border: 0; font-size: 15px; }
+  .fern-dup-table tbody td:first-child { flex-basis: 100%; }
+  .fern-dup-table td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--fern-quiet);
+    font-weight: 500;
+  }
+}
+
+/* Review Mode. */
+.fern-dup-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 28px;
+  color: var(--fern-quiet);
+  font-size: 18px;
+  font-weight: 500;
+}
+.fern-dup-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 8px;
+  padding: 0 20px 0 14px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.fern-dup-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--fern-line);
+}
+/* The browser names the two halves of a progress bar differently. */
+.fern-dup-progress::-webkit-progress-bar { background: var(--fern-line); }
+.fern-dup-progress::-webkit-progress-value { background: var(--fern-green); }
+.fern-dup-progress::-moz-progress-bar { background: var(--fern-green); }
+
+.fern-dup-question { text-align: center; margin: 56px 0 30px; }
+.fern-dup-question h2 { font-size: 38px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.fern-dup-question p { color: var(--fern-quiet); font-size: 19px; margin-bottom: 4px; }
+
+.fern-dup-sides,
+.fern-dup-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+@media (max-width: 700px) {
+  .fern-dup-sides,
+  .fern-dup-choices { grid-template-columns: minmax(0, 1fr); }
+}
+.fern-dup-side { background: var(--fern-card); border-radius: 28px; padding: 36px; }
+.fern-dup-side-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--fern-quiet);
+  font-weight: 500;
+}
+.fern-dup-side-head h3 {
+  margin: 0;
+  color: var(--fern-text);
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+.fern-dup-amount {
+  margin: 28px 0 26px;
+  font-family: var(--fern-heading-font);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.fern-dup-label { color: var(--fern-quiet); font-size: 15px; margin-bottom: 4px; }
+.fern-dup-label ~ .fern-dup-label { margin-top: 26px; }
+.fern-dup-value { font-size: 23px; font-weight: 600; overflow-wrap: anywhere; }
+.fern-dup-different {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--fern-highlight);
+}
+.fern-dup-warning {
+  max-width: 1040px;
+  margin: 24px auto 0;
+  text-align: center;
+  color: var(--fern-attention);
+  font-size: 18px;
+  font-weight: 600;
+}
+.fern-dup-choices { margin-top: 32px; }
+.btn.fern-dup-choice { min-height: 76px; border-radius: 20px; font-size: 21px; }
+.btn.fern-dup-choice-keep {
+  --bs-btn-bg: var(--fern-line);
+  --bs-btn-border-color: var(--fern-line);
+}
+.fern-dup-message {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 24px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Transactions ---------- */
+
+/* This page grows with the window up to 2300 px; the others stop at 1200. Its
+   side margins are smaller, to give the list the room.
+   `:has()` picks an element by what is inside it. */
+.fern-main:has(.fern-transactions) > * { max-width: 2300px; }
+.fern-main:has(.fern-transactions) { padding-left: 3.5%; padding-right: 3.5%; }
+@media (max-width: 1100px) {
+  .fern-main:has(.fern-transactions, .fern-review) { padding-left: 2%; padding-right: 2%; }
+  :is(.fern-transactions, .fern-review) .fern-card { padding-left: 18px; padding-right: 18px; }
+}
+
+/* The heading with "Deleted (3)" and "Add cash entry" at its right. */
+.fern-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.fern-transactions .fern-page-heading .btn { white-space: nowrap; }
+
+/* Search, group and money choice on one line; they wrap on a narrow window. */
+.fern-transactions-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.fern-transactions-tools > :first-child { flex: 1 1 200px; width: auto; }
+.fern-transactions-tools > select { flex: 0 1 190px; width: auto; }
+
+/* The line above the list keeps one height, so the list never jumps. */
+.fern-transactions-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+  margin-bottom: 4px;
+}
+.fern-transactions-line .alert { margin: 0; padding-top: 6px; padding-bottom: 6px; }
+/* While rows are ticked, or a change can be undone, the line stops under the pinned filter bar instead of scrolling
+   away, so its buttons are always in reach (the 8px is the margin under the list that
+   `list_height.js` counts in). It lies over the list then, so it needs a background. */
+.fern-transactions-line:has(> .fern-bulk:not([hidden])) {
+  position: sticky;
+  top: calc(var(--fern-pinned-room, 16px) - 8px);
+  z-index: 5;
+  background: var(--fern-card);
+}
+.fern-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fern-bulk .fern-quiet-text-button { padding: 0 4px; font-size: 0.875rem; }
+
+/* The app's date box: the text box, then a button that opens the calendar. The
+   calendar is Dash's date picker with its own text box hidden. */
+.fern-typed-date { display: flex; align-items: stretch; gap: 4px; }
+.fern-typed-date > input { flex: 1; min-width: 0; }
+.fern-typed-date > div,
+.fern-typed-date .dash-datepicker { display: flex; background: transparent; }
+.fern-typed-date > div { background: transparent; }
+.fern-typed-date .dash-datepicker-input-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  cursor: pointer;
+  padding: 0;
+  border-color: var(--fern-line);
+  border-radius: var(--bs-border-radius);
+  background: var(--fern-card);
+}
+/* A small calendar drawn here, in place of the picker's arrow. */
+.fern-typed-date .dash-datepicker-caret-icon { display: none; }
+.fern-typed-date .dash-datepicker-input-wrapper::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--fern-quiet);
+  -webkit-mask: url(/assets/icons/calendar.svg) center / contain no-repeat;
+  mask: url(/assets/icons/calendar.svg) center / contain no-repeat;
+}
+.fern-typed-date .dash-datepicker-input-wrapper > div { display: none !important; }
+
+:is(#transactions-grid, #review-grid) { --ag-cell-horizontal-padding: 10px; }
+@media (max-width: 1100px) {
+  :is(#transactions-grid, #review-grid) { --ag-cell-horizontal-padding: 6px; }
+}
+
+/* The card is the list's frame, so the list draws none of its own. */
+:is(#transactions-grid, #review-grid) .ag-root-wrapper { border: 0; }
+
+/* A filtered column's heading is green, words and button. */
+:is(#transactions-grid, #review-grid) .ag-header-cell-filtered {
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+:is(#transactions-grid, #review-grid) .ag-header-cell-filtered .ag-header-cell-text,
+:is(#transactions-grid, #review-grid) .ag-header-cell-filtered .ag-icon { color: var(--fern-selected-text); }
+
+/* An empty list needs no "tick all". */
+:is(#transactions-grid, #review-grid) .ag-root-wrapper:has(.ag-overlay-no-rows-center) .ag-header-select-all {
+  visibility: hidden;
+}
+
+/* The description: cut with "...", with its marks always in view. */
+.fern-desc { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fern-desc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fern-piece { flex: none; color: var(--fern-quiet); font-size: 12px; }
+.fern-likely {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 8px;
+  line-height: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+
+/* The arrow. */
+/* The opened row's lines hang out of this cell, so it must not cut them off. */
+:is(#transactions-grid, #review-grid) .ag-cell.fern-arrow-cell { overflow: visible !important; }
+:is(#transactions-grid, #review-grid) .fern-arrow-cell { padding-left: 0; padding-right: 0; text-align: center; }
+.fern-arrow { border: 0; background: none; width: 100%; padding: 0; line-height: 40px; }
+.fern-chevron-mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--fern-quiet);
+  border-bottom: 2px solid var(--fern-quiet);
+  transform: translateY(-2px) rotate(45deg);
+}
+.fern-arrow-open .fern-chevron-mark { transform: translateY(2px) rotate(-135deg); }
+
+/* An opened row: its own line stays at the top and the lines hang under it. */
+:is(#transactions-grid, #review-grid) .ag-row:has(.fern-opened) .ag-cell { height: 40px; line-height: 40px; }
+.fern-opened {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px 32px;
+  padding: 12px 50px 16px;
+  text-align: left;
+  line-height: 1.5;
+  white-space: normal;
+  background: var(--fern-opened);
+  border-top: 1px solid var(--fern-line);
+  cursor: auto;
+}
+@media (max-width: 889px) {
+  .fern-opened { grid-template-columns: minmax(0, 1fr); padding-left: 16px; padding-right: 16px; }
+}
+.fern-group-title { font-size: 17px; margin-bottom: 6px; }
+.fern-line {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+.fern-label { color: var(--fern-quiet); }
+.fern-line-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fern-line-value .fern-box { max-width: 320px; flex: 1 1 140px; padding-top: 3px; padding-bottom: 3px; }
+/* "from your stay" stays beside the Place box, which gives up width for it. */
+.fern-line[data-line="place"] .fern-line-value { flex-wrap: nowrap; }
+.fern-line[data-line="place"] .fern-box { flex: 0 1 320px; min-width: 0; }
+.fern-line[data-line="place"] .fern-beside { flex: none; margin-left: 0; }
+.fern-beside { color: var(--fern-quiet); font-size: 13px; margin-left: 6px; }
+/* "For" from three people on: a tick box for each, in an opened row and in Break up. */
+.fern-for-boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.fern-for-box { display: inline-flex; align-items: center; gap: 8px; line-height: 26px; }
+.fern-for-box .form-check-input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; }
+.fern-for-boxes .fern-beside { margin-left: 0; }
+/* The boxes may take two lines: the word "For" stands beside the first one. */
+.fern-line:has(.fern-for-boxes) { align-items: start; padding: 6px 0; }
+.fern-line:has(.fern-for-boxes) > .fern-label { line-height: 26px; }
+/* On a phone the boxes of Break up stand under each other, so every name shows. */
+@media (max-width: 575px) {
+  .modal .fern-for-boxes { flex-direction: column; align-items: flex-start; }
+}
+/* A long choice of a menu in a cell takes two lines, so every name shows. */
+.ag-theme-quartz .ag-select-list-item { height: auto; padding: 3px 8px; line-height: 20px; white-space: normal; }
+.ag-theme-quartz .ag-select-list-item > * { white-space: normal; }
+.fern-line-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 700;
+  color: var(--fern-selected-text);
+}
+
+/* "Delete" stands alone under a thin line, across both groups. */
+.fern-group-quiet { grid-column: 1 / -1; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--fern-line); }
+.fern-group-quiet .fern-line { grid-template-columns: minmax(0, 1fr); }
+.fern-line-link-quiet { color: var(--fern-quiet); font-weight: 600; text-decoration: underline; }
+.fern-line-link-quiet:hover { color: var(--fern-text); }
+
+/* ---------- Deleting ---------- */
+
+/* The window that asks: a white card, its buttons close under its text. */
+.fern-delete-window { --bs-modal-width: 520px; --bs-modal-bg: var(--fern-card); }
+.fern-delete-window .modal-content { padding: 12px 20px; }
+.fern-delete-window .modal-header { border-bottom: none; padding-bottom: 0; }
+.fern-delete-window .modal-body { padding-top: 10px; padding-bottom: 4px; overflow-wrap: anywhere; }
+.fern-delete-window .modal-body p { margin-bottom: 10px; }
+.fern-delete-window .modal-footer { gap: 0; border-top: none; padding-top: 0; }
+.fern-delete-window .modal-footer > * { margin: 4px 0 4px 4px; }
+.fern-delete-window .modal-footer .btn { --bs-btn-border-color: #b9c4be; }
+
+/* The page with everything that is left out. */
+.fern-deleted .fern-page-heading { margin-bottom: 16px; }
+.fern-deleted .fern-page-heading h1 { margin-bottom: 4px; }
+.fern-deleted .fern-page-heading p { margin: 0; }
+.fern-deleted-table { width: 100%; border-collapse: collapse; }
+.fern-deleted-table th,
+.fern-deleted-table td { padding: 9px 8px; vertical-align: top; }
+.fern-deleted-table th { font-weight: 600; }
+.fern-deleted-table th, .fern-deleted-table td { white-space: nowrap; }
+/* Only the bank's text and the account may wrap. */
+.fern-deleted-table td:nth-child(2) { width: 40%; white-space: normal; overflow-wrap: anywhere; }
+.fern-deleted-table td.fern-deleted-account { min-width: 9em; white-space: normal; }
+/* A line under each group, never inside one. */
+.fern-deleted-table thead,
+.fern-deleted-table tbody { border-bottom: 1px solid var(--fern-line); }
+.fern-deleted-table .fern-deleted-number { text-align: right; }
+.fern-deleted-table td:last-child { text-align: right; }
+.fern-deleted-table .btn { padding: 0; border: 0; font-size: inherit; line-height: inherit; font-weight: 600; vertical-align: baseline; }
+.fern-deleted-quiet, .fern-deleted-account-below { color: var(--fern-quiet); }
+.fern-deleted-account-below { display: none; }
+@media (max-width: 767px) {
+  .fern-deleted-table .fern-deleted-account { display: none; }
+  .fern-deleted-account-below { display: block; }
+}
+
+/* Brokerage money: the same table. Every row has its own line, and menus at the end. */
+.fern-money-table tbody tr { border-top: 1px solid var(--fern-line); }
+.fern-money-table td { vertical-align: middle; }
+.fern-money-table td:nth-child(2) { width: auto; }
+.fern-money-table td:last-child, .fern-money-table th:last-child { width: 58%; text-align: left; white-space: normal; }
+.fern-money-table td:last-child { padding-left: 16px; }
+.fern-money-table th:last-child { padding-left: 16px; }
+.fern-money-menus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* As wide as its longest choice: "Sent outside the app" for one person. */
+.fern-money-menus .form-select { width: auto; min-width: 160px; max-width: 100%; }
+/* The second menu holds longer words: "Everybody (Ana and Ben)". */
+.fern-money-menus > div + div .form-select { width: 240px; }
+.fern-money-menus .fern-people-boxes { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-left: 8px; }
+.fern-money-menus .fern-people-boxes .form-check { margin: 0; }
+@media (max-width: 767px) {
+  /* The menus take a line of their own, so that their words fit. */
+  .fern-money-table thead { display: none; }
+  .fern-money-table tbody { display: block; }
+  .fern-money-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; }
+  .fern-money-table tbody tr:first-child { border-top: none; }
+  .fern-money-table td { padding-top: 4px; padding-bottom: 4px; }
+  .fern-money-table td:last-child { grid-column: 1 / -1; width: auto; padding-left: 8px; }
+  .fern-money-menus .form-select, .fern-money-menus > div + div .form-select { width: 100%; }
+  .fern-money-menus > div { width: 100%; }
+}
+
+/* ---------- Review ---------- */
+
+/* The heading, its count and "Review Mode" look as on Duplicates. */
+.fern-review .fern-page-heading { margin-bottom: 16px; }
+.fern-review .fern-page-heading h1 { margin-bottom: 4px; }
+.fern-review .fern-page-heading p.fern-dup-quiet { margin: 0; }
+.fern-review-quiet { color: var(--fern-quiet); }
+
+.fern-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-bottom: 20px;
+}
+.fern-review-own { display: flex; align-items: center; gap: 8px; }
+.fern-review-own[hidden] { display: none; }
+.fern-review-own .form-check { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 0; }
+.fern-review-own .form-check-input { margin-top: 0; width: 1.25rem; height: 1.25rem; }
+.fern-review-own .form-check-label { margin: 0; color: var(--fern-text); font-size: 1rem; line-height: 1.5; }
+
+/* A suggested category: a green chip that ends in "..." when it is too long. */
+.fern-chip-holder { display: flex; align-items: center; height: 40px; min-width: 0; }
+.fern-suggestion {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 10px;
+  line-height: 26px;
+  font-weight: 600;
+  background: var(--fern-selected);
+  color: var(--fern-selected-text);
+}
+/* What Claude decided by itself is tinted, so it cannot be taken for a waiting row. */
+#review-grid .fern-review-own-row:not(.ag-row-selected) { background: var(--fern-own); }
+/* On a green or tinted row a green chip would not be seen. */
+#review-grid :is(.fern-review-own-row, .ag-row-selected) .fern-suggestion { background: var(--fern-card); }
+/* A likely purchase: the date goes under a shop name that needs the whole width. */
+.fern-purchase {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  padding: 2px 10px;
+  line-height: 17px;
+  text-align: left;
+}
+.fern-purchase > :first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* One group of lines needs the whole width. */
+.fern-opened > .fern-group:only-child { grid-column: 1 / -1; }
+#review-grid .fern-line { grid-template-columns: 9.5em minmax(0, 1fr); }
+
+.fern-review-accept { margin-top: 16px; }
+.fern-review-memory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 16px;
+  color: var(--fern-quiet);
+  font-size: 14px;
+}
+.fern-review-memory .btn { padding: 0; }
+
+/* Review Mode: one large card, with the edges of two more under it. */
+.fern-review-card {
+  position: relative;
+  max-width: 760px;
+  margin: 72px auto 0;
+  padding: 48px 56px;
+  border-radius: 32px;
+  background: var(--fern-card);
+}
+.fern-review-card::before,
+.fern-review-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  height: 40px;
+  border-radius: 0 0 20px 20px;
+  background: var(--fern-card);
+}
+.fern-review-card::before { left: 28px; right: 28px; bottom: -14px; opacity: 0.7; }
+.fern-review-card::after { left: 60px; right: 60px; bottom: -26px; opacity: 0.4; }
+/* Without a layer of its own the page's background would cover those edges. */
+.fern-review-cards { position: relative; z-index: 0; }
+.fern-review-card:focus { outline: none; }
+.fern-review-card-count { display: flex; align-items: baseline; gap: 24px; }
+.fern-review-card-count .btn.fern-quiet-text-button { font-size: inherit; line-height: inherit; }
+/* While a choice is saved the buttons are off for a moment, which must not flicker. */
+.fern-review-cards fieldset:disabled .btn { opacity: 1; }
+.fern-review-card-own { background: var(--fern-own); outline: 2px solid var(--fern-selected); }
+.fern-review-card-own:focus { outline: 2px solid var(--fern-selected); }
+.fern-review-card-facts { margin-bottom: 8px; color: var(--fern-quiet); font-size: 18px; }
+.fern-review-card h2 { margin-bottom: 6px; font-size: 38px; overflow-wrap: anywhere; }
+.fern-review-card-amount {
+  margin-bottom: 36px;
+  font-family: var(--fern-heading-font);
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.btn.fern-review-card-accept {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 84px;
+  padding: 12px 28px;
+  border-radius: 20px;
+  text-align: left;
+}
+.fern-review-card-accept small { display: block; font-size: 16px; font-weight: 500; }
+.fern-review-card-accept .fern-dup-icon { flex: none; width: 30px; height: 30px; }
+.fern-review-card-choice {
+  display: block;
+  font-family: var(--fern-heading-font);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.fern-review-card-extras { margin-left: 10px; font-family: Figtree, system-ui, sans-serif; font-size: 16px; }
+.fern-review-card-note { margin: 16px 0 0; color: var(--fern-quiet); font-size: 18px; }
+.fern-review-card-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.fern-review-card-pick { flex: 1 1 280px; min-width: 0; }
+.fern-review-card-pick .dash-dropdown {
+  min-height: 64px;
+  border: 2px solid var(--fern-control);
+  border-radius: 18px;
+  padding-left: 22px;
+  font-size: 18px;
+}
+.btn.fern-review-card-none {
+  flex: 1 1 280px;
+  min-height: 64px;
+  border: 2px solid var(--fern-control);
+  border-radius: 18px;
+  color: var(--fern-text);
+  font-size: 18px;
+}
+.btn.fern-review-card-delay {
+  flex: none;
+  min-width: 170px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--fern-line);
+  color: var(--fern-text);
+  font-size: 18px;
+}
+.fern-review-card > .btn-link { margin-top: 8px; padding-left: 0; }
+.fern-review-card-message {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 48px;
+  margin-top: 56px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.fern-review-card-message .btn { padding: 0; font-size: 17px; }
+@media (max-width: 700px) {
+  .fern-review-card { margin-top: 32px; padding: 28px 24px; }
+  .fern-review-card-amount { font-size: 44px; }
+}
+
+/* "File these as ...": name, date and amount in three columns beside the tick. */
+.fern-same-shop .form-check { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; margin: 0; }
+.fern-same-shop .form-check-input { flex: none; margin: 2px 0 0; }
+.fern-same-shop .form-check-label { flex: 1; min-width: 0; }
+.fern-same-shop-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 120px; gap: 12px; }
+.fern-same-shop-row > :first-child { overflow-wrap: anywhere; }
+.fern-same-shop-row > :last-child { text-align: right; }
+.fern-same-shop-stop { margin-left: auto; }
+
+/* A Settings card with a switch: the title left, the switch right. */
+.fern-setting-switch { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.fern-card > .fern-setting-switch h2 { margin: 0; font-size: 24px; }
+.fern-setting-switch + p { margin-top: 8px; margin-bottom: 0; }
+.fern-setting-switch ~ div:not(:empty):not([hidden]) { margin-top: 16px; }
+.fern-setting-switch .form-check { flex: none; margin: 0; min-height: 0; padding: 0; }
+.fern-setting-switch .form-check-input { float: none; width: 2.75rem; height: 1.5rem; margin: 0; }
+
+/* Keyboard shortcuts: one line per action, its key as a button. While a new key is
+   awaited, `shortcuts.js` adds a class and the button shows its other words. */
+.fern-shortcuts { display: grid; grid-template-columns: max-content max-content; gap: 10px 32px; align-items: center; margin-bottom: 12px; }
+.fern-shortcuts-off { color: var(--fern-quiet); }
+.fern-shortcuts .btn { min-width: 120px; background: var(--fern-page); }
+.fern-shortcuts .fern-key-ask { display: none; }
+.fern-shortcuts .fern-key-waiting { background: var(--fern-selected); }
+.fern-shortcuts .fern-key-waiting .fern-key-ask { display: inline; }
+.fern-shortcuts .fern-key-waiting .fern-key-name { display: none; }
+
+/* ---------- Visuals: the frame every chart of Overview shares ----------
+   `app/visuals/frame.py` builds it. Every chart takes the whole width, except two
+   neighbors that share a row: `app/visuals/page.py` marks both of them as halves, and
+   they stand side by side when the window is wide enough. */
+
+.fern-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.fern-visuals > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
+@media (min-width: 1200px) {
+  .fern-visuals > .fern-visual-half { grid-column: span 1; }
+}
+
+.fern-visual-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.card.fern-visual { border: none; }
+.card.fern-visual > .fern-visual-header { padding: clamp(20px, 3vw, 36px) clamp(18px, 3vw, 40px) 0; }
+.card.fern-visual > .fern-visual-body { padding: 12px 20px clamp(20px, 3vw, 36px); }
+.fern-visual-title { flex: 1 1 260px; min-width: 0; }
+/* Without any words it only pushes the switches to the right and takes no line. */
+.fern-visual-title:empty { flex-basis: 0; }
+.fern-visual-title h2 { margin: 0; font-size: 24.5px; letter-spacing: -0.02em; }
+.fern-visual-note { margin: 0 20px 8px; }
+.fern-visual-quiet { color: var(--fern-quiet); font-size: 14.4px; margin-top: 4px; }
+/* The switches and the date menu keep to the right, also on a line of their own. */
+.fern-visual-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 12px; margin-left: auto; }
+
+/* A new drawing is on its way: the old one stays, a little paler. */
+.fern-visual-body[data-dash-is-loading="true"] > [data-state="drawn"] { opacity: 0.55; }
+
+.fern-outline {
+  height: 100%;
+  min-height: inherit;
+  border-radius: 28px;
+  background: var(--fern-page);
+}
+/* The body's own padding stands around the outline of a white card. */
+.card.fern-visual .fern-outline { margin: 0 20px; }
+.fern-empty-note { margin: 0; padding: 48px 20px; text-align: center; color: var(--fern-quiet); }
+
+/* A row of choices of which one is on. Underneath are radio buttons. */
+.fern-segments > div {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--fern-page);
+}
+.fern-segments .form-check { margin: 0; padding: 0; min-height: 0; }
+.fern-segment {
+  display: block;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fern-segments input:checked + .fern-segment { background: var(--fern-selected); color: var(--fern-selected-text); }
+.fern-segments input:focus-visible + .fern-segment { outline: 3px solid var(--fern-selected-text); outline-offset: 1px; }
+
+/* The date button and the menu under it. */
+.fern-date-menu { position: relative; }
+.fern-date-button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--fern-line);
+  border-radius: 14px;
+  background: var(--fern-card);
+  font-size: 15.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.fern-date-button::-webkit-details-marker { display: none; }
+.fern-date-button:hover, .fern-date-menu[open] > .fern-date-button { background: var(--fern-selected); }
+.fern-date-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1010;
+  width: 250px;
+  max-width: calc(100vw - 48px);
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--fern-card);
+  box-shadow: 0 10px 34px rgba(23, 36, 30, 0.16);
+}
+.fern-date-list .form-check { margin-bottom: 6px; }
+.fern-date-boxes { display: none; }
+.fern-date-list:has(input[value="custom"]:checked) .fern-date-boxes { display: grid; gap: 8px; }
+.fern-date-box > span { display: block; font-size: 14px; color: var(--fern-quiet); }
+.fern-date-switch { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--fern-line); }
+
+/* One box to tick, as high as the switches beside it. */
+.fern-tick-box .form-check { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--fern-line); border-radius: 14px; }
+.fern-tick-box .form-check-input { flex: none; margin: 0; }
+.fern-tick-box .form-check-label { margin: 0; font-size: 15px; font-weight: 500; cursor: pointer; }
+
+/* ---------- Where the money went ---------- */
+
+.fern-ring-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px 72px;
+  padding: 12px clamp(0px, 2vw, 36px) 32px;
+}
+.fern-ring-row > .fern-empty-note { flex: 1; }
+.fern-ring { position: relative; flex: 1 1 340px; max-width: 440px; aspect-ratio: 1; }
+/* Every slice is as big as the ring; its `clip-path` cuts it to its shape. */
+.fern-ring-slice { position: absolute; inset: 0; border: none; padding: 0; cursor: pointer; }
+.fern-ring-middle {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.fern-ring-label { font-size: 17.5px; font-weight: 500; color: var(--fern-quiet); }
+.fern-ring-total {
+  font-family: var(--fern-heading-font);
+  font-size: clamp(30px, 4.2vw, 49px);
+  font-weight: 500;
+  font-optical-sizing: none;
+  letter-spacing: -0.02em;
+  overflow-wrap: normal;
+}
+.fern-group-list { flex: 1 1 340px; max-width: 480px; min-width: 0; }
+.fern-group-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--fern-text);
+  font-size: 18.5px;
+  text-align: left;
+}
+.fern-group-dot { flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 7px; }
+.fern-group-name { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.fern-group-amount { font-weight: 600; white-space: nowrap; }
+.fern-totals { display: flex; flex-wrap: wrap; gap: 24px 80px; padding: 0 20px; }
+.fern-totals > div { display: flex; flex-direction: column; gap: 6px; }
+.fern-total-label { font-size: 15.5px; font-weight: 500; color: var(--fern-quiet); }
+.fern-total-amount {
+  font-family: var(--fern-heading-font);
+  font-size: 32.6px;
+  font-weight: 500;
+  font-optical-sizing: none;
+  letter-spacing: -0.02em;
+}
+.fern-total-good { color: var(--fern-green); }
+/* "Who paid": each name has its line's dot in front of it. */
+.fern-total-label .fern-owner-dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; }
+@media (max-width: 900px) {
+  .fern-ring-row { flex-direction: column; }
+  .fern-ring, .fern-group-list { flex: none; width: 100%; }
+}
+
+/* ---------- Who carried what ---------- */
+
+/* `container-type` lets the rule below ask how wide the CARD is, not the window. A wide
+   card has a column for each figure and the names once at the left. */
+/* The body of a card has 20px of its own; the rest puts this under the title. */
+.fern-carried { container-type: inline-size; padding: 0 max(0px, clamp(18px, 3vw, 40px) - 20px); }
+.fern-carried-since { margin: 0; }
+.fern-carried-since a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fern-carried-body {
+  display: grid;
+  grid-template-columns: fit-content(200px) repeat(var(--figures), minmax(0, 1fr));
+  column-gap: 32px;
+  margin-top: 18px;
+}
+/* `contents` makes the pieces stand in the grid of the body themselves. Python tells each
+   one its row and column. */
+.fern-carried-block, .fern-carried-names { display: contents; }
+.fern-carried-block > *, .fern-carried-names > * { grid-row: var(--row); grid-column: var(--column); }
+.fern-carried-block > .fern-carried-warnings { grid-column: 2 / -1; }
+.fern-carried-block h3 { margin: 0; font-family: inherit; font-size: 14.4px; font-weight: 600; line-height: 24px; color: var(--fern-quiet); }
+.fern-carried-line { min-height: 58px; }
+.fern-carried-names > div { min-width: 90px; padding-top: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fern-carried-line { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
+.fern-carried-line .fern-carried-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fern-carried-amount { font-size: 19px; font-weight: 600; line-height: 26px; white-space: nowrap; }
+.fern-carried-track { height: 6px; }
+.fern-carried-bar { height: 100%; border-radius: 3px; }
+/* Close under the bar. */
+.fern-carried-estimate { margin: -6px 0 4px; line-height: 20px; }
+.fern-carried-warnings { padding: 4px 0 8px; }
+.fern-carried-notes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--fern-line); }
+.fern-carried-notes p { margin: 0 0 4px; font-size: 14.4px; color: var(--fern-quiet); }
+.fern-carried-notes a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 640px) {
+  .fern-carried-body { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .fern-carried-names { display: none; }
+  .fern-carried-block { display: block; }
+  .fern-carried-line {
+    display: grid;
+    grid-template-columns: minmax(60px, 22%) minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 0 12px;
+    min-height: 28px;
+    padding: 0;
+  }
+  .fern-carried-line > * { grid-row: 1; }
+  .fern-carried-line > .fern-carried-track { grid-column: 2; }
+  .fern-carried-line > .fern-carried-amount { grid-column: 3; }
+  .fern-carried-line > .fern-carried-estimate { grid-row: 2; grid-column: 1 / -1; justify-self: end; margin: -3px 0 3px; }
+  .fern-carried-line .fern-carried-name {
+    position: static; width: auto; height: auto; clip-path: none; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .fern-carried-amount { font-size: 16px; text-align: right; }
+}
+
+/* ---------- Money sent to an account outside the app ---------- */
+
+/* A yellow line with "!", such as "Lower by ... What ... spent from it is not entered." */
+.fern-attention-line {
+  display: flex;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fern-highlight) 50%, var(--fern-card));
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fern-attention-line + .fern-attention-line { margin-top: 6px; }
+.fern-attention-mark { flex: none; font-weight: 700; }
+.fern-attention-line .fern-estimate-link { color: var(--fern-text); font-weight: 700; }
+/* In "Who paid" it stands between the totals and the chart. */
+.fern-totals + .fern-attention-line { margin-top: 14px; }
+.fern-totals ~ .fern-attention-line { margin-right: 20px; margin-left: 20px; }
+.fern-estimate-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--fern-quiet);
+  font-size: 13.5px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fern-attention-line .fern-estimate-link { font-size: inherit; }
+.fern-estimate-link:hover { color: var(--fern-text); }
+.fern-estimate-link:focus-visible { outline: 3px solid var(--fern-selected-text); outline-offset: 2px; border-radius: 4px; }
+.fern-estimate-line { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--fern-line); }
+.fern-estimate-line > div { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.fern-estimate-line > div:first-child { justify-content: space-between; }
+.fern-estimate-line p { margin: 2px 0 6px; }
+.fern-estimate-field { display: grid; grid-template-columns: 110px minmax(0, 260px); align-items: center; gap: 4px 12px; margin-bottom: 8px; }
+@media (max-width: 500px) {
+  .fern-estimate-field { grid-template-columns: 70px minmax(0, 1fr); }
+}
+.fern-estimate-field > label { color: var(--fern-quiet); }
+/* Tick boxes can need two lines; the label stays beside the first. */
+.fern-estimate-field:has(.fern-people-boxes) { align-items: start; }
+.fern-estimate-field .fern-people-boxes { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.fern-estimate-money { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 8px; }
+.fern-estimate-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+
+/* A switch that would change nothing while the chart shows one part only. */
+.fern-visual:has(.fern-focused) .fern-not-in-focus { display: none; }
+
+/* ---------- From income to spending ---------- */
+/* Its height depends on how many streams there are, so the room held while it
+   loaded is given up once it is drawn. */
+.fern-visual-body:has(.fern-flow) { min-height: 0 !important; }
+
+/* `container-type` lets the rule below ask how wide the CARD is, not the window. */
+.fern-flow { container-type: inline-size; padding: 4px 20px 8px; }
+.fern-flow-drawing { display: grid; grid-template-columns: 150px minmax(0, 1fr) 270px; column-gap: 8px; }
+.fern-flow-drawing.fern-flow-narrow { display: none; grid-template-columns: 132px minmax(0, 1fr) 176px; column-gap: 6px; }
+@container (max-width: 760px) {
+  .fern-flow-drawing.fern-flow-wide { display: none; }
+  .fern-flow-drawing.fern-flow-narrow { display: grid; }
+}
+/* "Joint: Ana and Ben" is longer than one name. `cqw` is a hundredth of the card's width. */
+.fern-flow-wide.fern-flow-joint { grid-template-columns: clamp(150px, 23cqw, 260px) minmax(0, 1fr) 270px; }
+.fern-flow-narrow.fern-flow-joint { grid-template-columns: clamp(132px, 32cqw, 230px) minmax(0, 1fr) 176px; }
+.fern-flow-labels, .fern-flow-canvas { position: relative; min-width: 0; }
+/* Every stream is as big as the drawing; its `clip-path` cuts it to its shape. */
+.fern-flow-stream { position: absolute; inset: 0; border: none; padding: 0; }
+.fern-flow-clickable { cursor: pointer; }
+.fern-flow-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fern-text);
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: left;
+}
+.fern-flow-left > .fern-flow-label { flex-direction: column; align-items: flex-end; justify-content: center; gap: 0; text-align: right; }
+.fern-flow-narrow .fern-flow-label { font-size: 13px; padding: 0 4px; gap: 4px; }
+.fern-flow-name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.fern-flow-amount { font-weight: 700; white-space: nowrap; }
+button.fern-flow-label { cursor: pointer; }
+button.fern-flow-label:hover, .fern-flow-label.fern-part-bright { background: var(--fern-page); }
+button.fern-flow-label:focus-visible { outline: 3px solid var(--fern-selected-text); outline-offset: -3px; }
+.fern-flow-bar { position: absolute; width: 10px; margin-left: -5px; border-radius: 5px; background: var(--fern-text); }
+.fern-flow-total { position: absolute; transform: translateX(-50%); font-size: 15px; line-height: 1.2; text-align: center; white-space: nowrap; }
+.fern-flow-narrow .fern-flow-total { font-size: 13px; }
+.fern-flow-fewer { display: block; margin: 8px auto 0; }
+.fern-labelled-switch { display: flex; align-items: center; gap: 8px; }
+.fern-labelled-switch > .fern-visual-quiet { margin: 0; }
+
+/* ---------- Selecting a part ---------- */
+
+[data-part] { transition: opacity 0.12s; }
+.fern-part-dim { opacity: 0.35; }
+/* The chosen slice stands out a little, up to the edge of its box. */
+.fern-ring-slice.fern-part-bright { transform: scale(1.03); }
+.fern-group-line:hover, .fern-group-line.fern-part-bright { background: var(--fern-page); }
+.fern-group-line:focus-visible { outline: 3px solid var(--fern-selected-text); outline-offset: -3px; }
+
+/* The label floats over the page, so nothing moves when it appears. */
+.fern-selection {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1015;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px 10px 24px;
+  border-radius: 18px;
+  background: var(--fern-card);
+  box-shadow: 0 10px 34px rgba(23, 36, 30, 0.22);
+  font-size: 16.5px;
+}
+.fern-selection-words { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.fern-selection a { font-weight: 500; white-space: nowrap; }
+/* `contents` lets the dot and the link sit in the label's own row. */
+.fern-selection-open:not([hidden]) { display: contents; }
+.fern-selection-clear {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--fern-quiet);
+  font-size: 24px;
+  line-height: 1;
+}
+.fern-selection-clear:hover { background: var(--fern-page); }
+@media (prefers-reduced-motion: reduce) { [data-part] { transition: none; } }
+
+/* The heading of a page of visuals is the first one's title, with the refund switch
+   beside it. The row keeps its height without the switch. */
+.fern-page-heading:has(> .fern-refund-switch) h1 { font-size: 34.7px; }
+.fern-page-heading:has(> .fern-refund-switch) { min-height: 50px; flex-wrap: wrap; gap: 12px 20px; }
+.fern-refund-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-left: auto; }
+.fern-refund-switch .fern-visual-quiet { margin: 0; }
+.fern-refund-switch .fern-segments > div { background: var(--fern-card); }
+
+/* ---------- Account Totals ---------- */
+
+/* `container-type` lets the rules below ask how wide the CARD is, not the window,
+   because the card may have only half of a row. */
+.fern-held { container-type: inline-size; padding: 8px 20px 0; }
+.fern-held-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px 32px; align-items: start; }
+
+/* One row: the bar's name, then the bar with its total under it. */
+.fern-held-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-content: center;
+  column-gap: 8px;
+  min-height: var(--totals-step);
+  font-size: var(--totals-font);
+}
+.fern-held-tall { --totals-step: 44px; --totals-bar: 18px; --totals-font: 14px; }
+.fern-held-medium { --totals-step: 36px; --totals-bar: 14px; --totals-font: 13px; }
+.fern-held-thin { --totals-step: 18px; --totals-bar: 11px; --totals-font: 12.5px; }
+.fern-held-label { grid-column: 1; grid-row: 1; align-self: center; line-height: var(--totals-bar); text-align: right; color: var(--fern-quiet); white-space: nowrap; }
+.fern-held-track, .fern-held-line, .fern-held-notes { grid-column: 2; }
+.fern-held-notes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; color: var(--fern-quiet); }
+.fern-held-track { display: flex; justify-content: center; min-height: var(--totals-bar); }
+.fern-held-bar { display: flex; gap: 2px; height: var(--totals-bar); border-radius: 6px; overflow: hidden; }
+.fern-held-piece { flex-basis: 0; min-width: 3px; height: 100%; padding: 0; border: none; cursor: pointer; }
+.fern-held .fern-hatched, .fern-hatched {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--fern-card) 3px 5px);
+}
+/* The total stays in the middle; what is said beside it has its own room. */
+.fern-held-line { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 10px; line-height: 1.3; }
+.fern-held-sum { grid-column: 2; font-weight: 600; white-space: nowrap; }
+.fern-held-after { grid-column: 3; display: flex; min-width: 0; }
+.fern-held-beside { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0 8px; border-radius: 8px; background: var(--fern-page); color: var(--fern-text); white-space: nowrap; }
+.fern-held-beside-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fern-held-beside[hidden] { display: none; }
+.fern-held-beside .fern-group-dot { width: 10px; height: 10px; margin: 0; border-radius: 3px; }
+
+/* Thin bars: everything stands in one line, the total beside its bar. */
+.fern-held-thin .fern-held-row { grid-template-columns: 92px minmax(0, 1fr) 260px; align-items: center; }
+.fern-held-thin .fern-held-label { grid-row: 1; }
+.fern-held-thin .fern-held-line { grid-column: 3; }
+.fern-held-thin .fern-held-line { grid-template-columns: 76px minmax(0, 1fr); }
+.fern-held-thin .fern-held-sum { grid-column: 1; }
+.fern-held-thin .fern-held-after { grid-column: 2; }
+
+/* The key: a heading per owner, then one line per account. */
+.fern-held-key { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fern-held-heading { margin: 10px 0 2px; font-family: var(--bs-body-font-family); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fern-quiet); }
+.fern-held-heading:first-child { margin-top: 0; }
+.fern-held-key .fern-group-line { gap: 10px; min-height: 30px; padding: 4px 8px; border-radius: 10px; font-size: 15px; }
+.fern-held-key .fern-group-dot { width: 14px; height: 14px; border-radius: 4px; }
+.fern-held-as-of { display: block; font-size: 13px; color: var(--fern-quiet); }
+.fern-held-key p { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 13.5px; color: var(--fern-quiet); }
+.fern-held-key p .fern-group-dot { flex: none; }
+.fern-held-under, .fern-held-stepped { margin: 8px 0 0; font-size: 14.4px; color: var(--fern-quiet); }
+.fern-held-stepped { margin: 0 0 8px; }
+
+/* A narrow card: the key goes under the bars, and less stands beside a bar. */
+@container (max-width: 759px) {
+  .fern-held-body { grid-template-columns: minmax(0, 1fr); }
+  .fern-held-key { max-width: 320px; }
+  .fern-held-row, .fern-held-thin .fern-held-row { grid-template-columns: 92px minmax(0, 1fr); }
+  .fern-held-thin .fern-held-row { grid-template-columns: 92px minmax(0, 1fr) 150px; }
+  /* A dot and the amount: the label at the bottom of the window has the name. */
+  .fern-held-thin .fern-held-beside-name { display: none; }
+}
+
+
+/* ---------- Investments ---------- */
+
+/* The card is asked how wide it is, not the window: it may have half of a row. */
+/* The sides are chosen so that everything starts below the first letter of the title. */
+.fern-invest { container-type: inline-size; padding: 4px clamp(0px, 3vw - 20px, 20px) 0; font-size: 16px; }
+.fern-invest .fern-group-dot { width: 14px; height: 14px; margin-top: 5px; border-radius: 4px; }
+.fern-invest .fern-held-heading { margin: 18px 0 4px; }
+.fern-invest .fern-held-heading:first-child { margin-top: 0; }
+.fern-invest-quiet { font-size: 14.4px; color: var(--fern-quiet); }
+.fern-invest-name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.fern-invest-amount { font-weight: 600; white-space: nowrap; text-align: right; }
+.fern-invest-under { margin: 10px 0 0; font-size: 14.4px; color: var(--fern-quiet); }
+.fern-invest-track { min-width: 0; }
+.fern-invest-bar { display: flex; gap: 3px; height: 20px; min-width: 4px; border-radius: 6px; }
+.fern-invest-bar > * { border-radius: 4px; }
+.fern-invest-bar > :only-child { border-radius: 6px; }
+/* The room held while loading goes once the visual is there: its views differ in height. */
+.fern-visual-body:has(.fern-invest) { min-height: 0 !important; }
+
+/* An account's line: it is a button that selects the account. */
+.fern-invest-account {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fern-text);
+  text-align: left;
+}
+.fern-invest-account > .fern-invest-name { flex: 1; }
+.fern-invest-account > .fern-invest-quiet { white-space: nowrap; }
+.fern-invest-account:hover, .fern-invest-account.fern-part-bright { background: var(--fern-page); }
+.fern-invest-account:focus-visible { outline: 3px solid var(--fern-selected-text); outline-offset: -3px; }
+.fern-invest-key-line { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0 -8px; }
+.fern-invest-key-line > .fern-invest-account { width: auto; max-width: 100%; margin: 0; }
+
+/* What the money is for. */
+.fern-purpose-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px 64px; align-items: start; }
+/* As the first visual its title stands above the card, so the empty line in it closes. */
+.fern-visual-header:has(> .fern-visual-title:empty) + .fern-visual-body .fern-purpose-body { margin-top: -14px; }
+.fern-purpose-total { display: block; margin-bottom: 20px; font-size: 48px; line-height: 1.15; }
+.fern-purpose-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 62px; }
+.fern-purpose-row .fern-invest-bar { height: 22px; }
+.fern-purpose-row .fern-invest-name { font-weight: 600; }
+.fern-purpose-row .fern-invest-amount { min-width: 74px; }
+.fern-purpose-account { margin-bottom: 16px; }
+.fern-purpose-account > .fern-invest-quiet { padding-left: 24px; }
+.fern-purpose-change {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--fern-selected-text);
+  font-weight: 500;
+  text-decoration: underline;
+}
+.fern-purpose-change:hover { color: var(--fern-green); }
+.fern-purpose-change:focus-visible { outline: 3px solid var(--fern-selected-text); outline-offset: 2px; border-radius: 4px; }
+.fern-purpose-note { margin: 12px 0 0; padding: 10px 16px; border-radius: 14px; background: var(--fern-page); font-size: 15px; overflow-wrap: anywhere; }
+
+/* Added or grown. */
+.fern-grown-account { margin-bottom: 26px; }
+.fern-grown-account .fern-invest-name { font-weight: 600; }
+.fern-holding-list .fern-invest-account > .fern-invest-name { font-weight: 600; }
+.fern-grown-values { padding: 6px 0; }
+.fern-grown-values, .fern-grown-values > .fern-invest-quiet { font-size: 16px; color: var(--fern-quiet); }
+.fern-grown-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 34px; padding: 4px 0; }
+.fern-grown-row .fern-invest-bar { height: 18px; }
+.fern-grown-row > .fern-invest-amount { min-width: 64px; }
+.fern-grown-row.fern-invest-quiet, .fern-grown-row.fern-invest-quiet > .fern-invest-amount { font-size: 16px; font-weight: 400; }
+
+/* Holdings. */
+.fern-holding-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 104px; gap: 12px; padding: 10px 0 10px 24px; overflow-wrap: anywhere; }
+.fern-holding-row + .fern-holding-row { border-top: 1px solid var(--fern-line); }
+.fern-holding-row > :not(:first-child) { font-size: 16px; text-align: right; white-space: nowrap; }
+.fern-holding-head { padding-bottom: 6px; color: var(--fern-quiet); }
+.fern-holding-head > span, .fern-holding-head > :not(:first-child) { font-size: 14.4px; }
+
+/* A narrow card. */
+@container (max-width: 759px) {
+  .fern-purpose-body { grid-template-columns: minmax(0, 1fr); }
+  .fern-purpose-row { grid-template-columns: 140px minmax(0, 1fr) auto; gap: 16px; }
+  .fern-grown-row { grid-template-columns: 216px minmax(0, 1fr) auto; gap: 12px; }
+}
+
+/* The window that divides an account: a white card without lines around its buttons. */
+.fern-split-window { --bs-modal-width: 620px; --bs-modal-bg: var(--fern-card); }
+.fern-split-window .modal-content { background: var(--fern-card); padding: 20px 24px; }
+.fern-split-window .modal-header { border-bottom: none; padding-bottom: 0; }
+.fern-split-window .modal-footer { border-top: none; padding-top: 0; }
+.fern-split-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--fern-line); }
+.fern-split-line > :first-child { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+#split-marks, #split-percent-row { margin-top: 14px; }
+.fern-split-percent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 17px; }
+.fern-split-percent > input { width: 64px; text-align: center; }
+.fern-split-note { margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: #fff4d9; font-size: 15px; overflow-wrap: anywhere; }
+.fern-split-totals { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--fern-line); }
+#split-message:not(:empty) { margin-top: 16px; }
+.fern-split-totals > :last-child { margin-left: auto; text-align: right; }
+
+/* The Tickets window has its linked rows above the list that grows, so more is taken
+   there before the list may grow (`WINDOW_LIST_HEIGHT` in `app/theme.py`). */
+#tickets-window { --fern-window-list-room: 660px; }
+
+/* The start of an empty app: three numbered steps in a column of their own. */
+.fern-start { max-width: 760px; margin: 0 auto; padding-top: 24px; }
+.fern-start h1 { margin-bottom: 6px; overflow-wrap: anywhere; }
+.fern-start h1 + p { font-size: 17px; margin-bottom: 26px; }
+.fern-card.fern-start-step { display: flex; gap: 22px; padding: 28px 34px; margin-bottom: 18px; }
+.fern-start-step > :last-child { flex: 1; min-width: 0; }
+.fern-start-step h2 { font-size: 23px; margin: 4px 0 10px; }
+.fern-start-step p { margin-bottom: 14px; }
+.fern-start-step p:last-child { margin-bottom: 0; }
+.fern-start-number { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--fern-selected); color: var(--fern-selected-text); font-weight: 600; }
+.fern-start-done { background: var(--fern-green); color: var(--fern-card); }
+.fern-start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fern-start-row > span { margin-right: 6px; min-width: 0; overflow-wrap: anywhere; }
+.fern-start-row > input { flex: 0 1 300px; }
+.fern-start-step .alert { margin: 14px 0 0; }
+/* "Change" is a button that looks like the link beside the account. */
+.btn.fern-start-link { padding: 0; border: 0; color: var(--fern-selected-text); font-weight: inherit; text-decoration: underline; }
